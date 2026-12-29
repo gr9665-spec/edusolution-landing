@@ -198,6 +198,11 @@ STATS_CSS = """<style>
 .est-label{margin:0 0 4px;font-size:16px;font-weight:700;color:rgba(255,255,255,.88);}
 .est-note{margin:0;font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;}
 @media(max-width:560px){.est-item+.est-item{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;}}
+/* 입체감: 첫 화면 아래쪽에 걸쳐 올라온 판 */
+.est{position:relative;z-index:4;display:flow-root;padding:0 6% 44px;}
+.est-in{position:relative;margin:-64px auto 0;max-width:780px;padding:30px 24px 26px;background:linear-gradient(180deg,#2a4570,#213759);border-radius:18px;border-top:1px solid rgba(255,255,255,.18);box-shadow:0 2px 4px rgba(0,0,0,.25),0 36px 44px -24px rgba(0,0,0,.75);}
+.est-note{color:rgba(255,255,255,.56);}
+@media(max-width:560px){.est{padding:0 5% 36px;}.est-in{margin-top:-48px;gap:1.5rem;}}
 </style>"""
 
 STATS_JS = """<script>

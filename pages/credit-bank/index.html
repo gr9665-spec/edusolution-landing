@@ -27,6 +27,9 @@
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}
@@ -121,27 +124,34 @@ if(window.wcs){ wcs_do(); }
 :where(.pk) :is(h1,h2,h3,p,ol,ul){margin:0;padding:0;}
 :where(.pk) :is(ol,ul){list-style:none;}
 
-/* 히어로 */
-.pk-hero{background:linear-gradient(rgba(10,18,35,.64),rgba(10,18,35,.64)),url('/assets/hero-credit-bank.jpg') center/cover no-repeat #1a2d4a;padding:120px 6% 110px;text-align:center;}
-.pk-hero h1{font-size:clamp(3rem,5vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45);}
-.pk-hero h1 span{color:#a0cde0;}
-.pk-hero-sub{font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.78);line-height:1.85;margin:1.6rem auto 0;max-width:640px;}
+/* 히어로: 글은 남색 면, 사진은 덮개 없이 오른쪽 */
+.pk-hero{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center;background:var(--es-ink);padding:80px 6% 80px max(5vw, calc((100vw - 1200px) / 2 + 60px));}
+.pk-hero::after{content:'';position:absolute;top:0;right:0;bottom:0;width:44%;background:url('/assets/hero-credit-bank.jpg') center/cover no-repeat;}
+.pk-hero::before{content:'';position:absolute;top:0;bottom:0;right:calc(44% - 64px);width:64px;z-index:1;background:linear-gradient(90deg,rgba(6,15,32,.6),rgba(6,15,32,0));}
+.pk-hero h1{font-family:var(--es-display);font-size:clamp(2.8rem,3.5vw,4.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:#fff;max-width:min(580px,47vw);text-wrap:balance;}
+.pk-hero-sub{font-size:clamp(15px,1.4vw,17px);color:#dbe5f3;line-height:1.95;margin-top:2rem;max-width:min(520px,47vw);text-wrap:pretty;}
+@media(max-width:760px){
+  .pk-hero{min-height:0;padding:0 6% 48px;}
+  .pk-hero::after{position:static;order:-1;width:auto;height:200px;margin:0 -7vw 30px;}
+  .pk-hero::before{display:none;}
+  .pk-hero h1,.pk-hero-sub{max-width:none;}
+}
 
 /* 섹션 공통 */
 .pk-sec{padding:92px 6%;}
-.pk-sec.alt{background:#f7f9fb;}
+.pk-sec.alt{background:var(--es-desk);}
 .pk-in{max-width:1080px;margin:0 auto;}
-.pk-h2{font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#1a2d4a;}
+.pk-h2{font-family:var(--es-display);font-size:clamp(2.5rem,3.2vw,3.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:var(--es-ink);}
 .pk-lead{font-size:17px;line-height:1.85;color:#4a5a6a;margin-top:14px;max-width:620px;}
 
 /* 한눈에 보기: 3단계 흐름 */
 .pk-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;margin-top:48px;}
-.pk-fs{background:#fff;border:1px solid #d6e3ee;border-radius:16px;padding:30px 28px;}
+.pk-fs{background:#fff;border:1px solid #e2e9f2;border-radius:8px;padding:30px 28px;box-shadow:var(--es-lift);}
 .pk-fs-n{font-size:14px;font-weight:700;color:#4a7fa5;}
 .pk-fs-t{font-size:22px;font-weight:800;color:#1a2d4a;line-height:1.4;margin-top:8px;}
 .pk-fs-d{font-size:16px;line-height:1.85;color:#4a5a6a;margin-top:10px;}
 .pk-fs-key{font-size:19px;font-weight:800;color:#2f6b97;line-height:1.6;margin-top:14px;}
-.pk-fs.end{background:#1a2d4a;border-color:#1a2d4a;}
+.pk-fs.end{background:var(--es-ink);border-color:var(--es-ink);border-top:5px solid var(--es-mark);}
 .pk-fs.end .pk-fs-n{color:#a0cde0;}
 .pk-fs.end .pk-fs-t{color:#fff;}
 .pk-fs.end .pk-fs-d{color:rgba(255,255,255,.8);}
@@ -179,11 +189,11 @@ if(window.wcs){ wcs_do(); }
 .pk-faq-a{font-size:16px;line-height:1.9;color:#4a5a6a;padding:0 4px 26px;max-width:640px;}
 
 /* CTA */
-.pk-cta{background:#1a2d4a;padding:88px 6%;text-align:center;}
-.pk-cta h2{font-size:clamp(2.4rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#fff;}
+.pk-cta{background:var(--es-ink);padding:88px 6%;text-align:center;}
+.pk-cta h2{font-family:var(--es-display);font-size:clamp(2.4rem,3.3vw,3.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;}
 .pk-cta p{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.72);margin-top:14px;}
-.pk-cta-btn{display:inline-block;margin-top:2.2rem;background:#4a7fa5;color:#fff !important;padding:19px 46px;border-radius:10px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;transition:background .2s,transform .15s;}
-.pk-cta-btn:hover{background:#6b9dbd;transform:translateY(-2px);}
+.pk-cta-btn{display:inline-block;margin-top:2.2rem;background:var(--es-mark);color:var(--es-ink) !important;padding:19px 42px;border-radius:8px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b98a08,0 16px 28px -10px rgba(0,0,0,.55);transition:transform .12s,box-shadow .12s;}
+.pk-cta-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a08;}
 
 @media(max-width:960px){
   .pk-flow{grid-template-columns:1fr;gap:0;}
@@ -194,7 +204,6 @@ if(window.wcs){ wcs_do(); }
   .pk-split .pk-head{position:static;}
 }
 @media(max-width:560px){
-  .pk-hero{padding:84px 5% 72px;}
   .pk-sec{padding:64px 5%;}
   .pk-fs{padding:26px 22px;}
   .pk-tl li{padding-left:60px;}
@@ -298,7 +307,7 @@ if(window.wcs){ wcs_do(); }
   <div class="pk-cta">
     <h2>궁금한 점이 있으신가요?<br>무료로 상담받으세요</h2>
     <p>전담 담당자가 개인 상황에 맞게 자세히 설명해 드립니다.</p>
-    <a href="/#es-form" class="pk-cta-btn">1:1 무료 상담 신청 →</a>
+    <a href="/#es-form" class="pk-cta-btn">1:1 무료 상담 신청</a>
   </div>
 </div>
 

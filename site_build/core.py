@@ -41,6 +41,9 @@ HEAD = Template("""<!doctype html>
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}

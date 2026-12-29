@@ -27,6 +27,9 @@
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}
@@ -121,16 +124,23 @@ if(window.wcs){ wcs_do(); }
 :where(.pe) :is(h1,h2,h3,h4,p,ol,ul,dl,dd){margin:0;padding:0;}
 :where(.pe) :is(ol,ul){list-style:none;}
 
-/* 히어로 */
-.pe-hero{background:linear-gradient(rgba(10,18,35,.74),rgba(10,18,35,.74)),url('/assets/hero-education-info.jpg') center/cover no-repeat #1a2d4a;padding:120px 6% 110px;text-align:center;}
-.pe-hero h1{font-size:clamp(3rem,5vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45);}
-.pe-hero h1 span{color:#a0cde0;}
-.pe-hero-sub{font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.78);line-height:1.85;margin:1.6rem auto 0;max-width:640px;}
+/* 히어로: 글은 남색 면, 사진은 덮개 없이 오른쪽 */
+.pe-hero{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center;background:var(--es-ink);padding:80px 6% 80px max(5vw, calc((100vw - 1200px) / 2 + 60px));}
+.pe-hero::after{content:'';position:absolute;top:0;right:0;bottom:0;width:44%;background:url('/assets/hero-education-info.jpg') center/cover no-repeat;}
+.pe-hero::before{content:'';position:absolute;top:0;bottom:0;right:calc(44% - 64px);width:64px;z-index:1;background:linear-gradient(90deg,rgba(6,15,32,.6),rgba(6,15,32,0));}
+.pe-hero h1{font-family:var(--es-display);font-size:clamp(2.8rem,3.5vw,4.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:#fff;max-width:min(580px,47vw);text-wrap:balance;}
+.pe-hero-sub{font-size:clamp(15px,1.4vw,17px);color:#dbe5f3;line-height:1.95;margin-top:2rem;max-width:min(520px,47vw);text-wrap:pretty;}
+@media(max-width:760px){
+  .pe-hero{min-height:0;padding:0 6% 48px;}
+  .pe-hero::after{position:static;order:-1;width:auto;height:200px;margin:0 -7vw 30px;}
+  .pe-hero::before{display:none;}
+  .pe-hero h1,.pe-hero-sub{max-width:none;}
+}
 
 /* 본문 */
 .pe-sec{padding:92px 6% 100px;}
 .pe-in{max-width:1000px;margin:0 auto;}
-.pe-h2{font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#1a2d4a;}
+.pe-h2{font-family:var(--es-display);font-size:clamp(2.5rem,3.2vw,3.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:var(--es-ink);}
 .pe-lead{font-size:17px;line-height:1.85;color:#4a5a6a;margin-top:14px;max-width:640px;}
 
 /* 목표 목록 */
@@ -179,11 +189,11 @@ if(window.wcs){ wcs_do(); }
 .pe-note.warn{background:#fff4e8;border-left-color:#e8892b;}
 
 /* 교육정보 글 목록 */
-.pe-articles{background:#f7f9fb;}
+.pe-articles{background:var(--es-desk);}
 .pe-art-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:40px;}
-.pe-art{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #d6e3ee;border-radius:16px;padding:24px 26px;text-decoration:none;color:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(26,45,74,.05);transition:border-color .25s,transform .25s,box-shadow .25s;}
+.pe-art{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e2e9f2;border-radius:8px;padding:24px 26px;text-decoration:none;color:inherit;cursor:pointer;box-shadow:var(--es-rest);transition:border-color .25s,transform .25s,box-shadow .25s;}
 .pe-art[hidden]{display:none;}
-.pe-art:hover{border-color:#4a7fa5;transform:translateY(-4px);box-shadow:0 16px 40px rgba(74,127,165,.12);}
+.pe-art:hover{border-color:var(--es-blue);transform:translateY(-5px);box-shadow:var(--es-lift);}
 .pe-art-top{display:flex;align-items:center;gap:10px;}
 .pe-art-ic{width:38px;height:38px;border-radius:11px;background:#e4eef7;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;}
 .pe-art-cat{font-size:13px;font-weight:800;color:#4a7fa5;}
@@ -205,11 +215,11 @@ if(window.wcs){ wcs_do(); }
 .pe-pg-side{padding:0 18px;}
 
 /* CTA */
-.pe-cta{background:#1a2d4a;padding:88px 6%;text-align:center;}
-.pe-cta h2{font-size:clamp(2.4rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#fff;}
+.pe-cta{background:var(--es-ink);padding:88px 6%;text-align:center;}
+.pe-cta h2{font-family:var(--es-display);font-size:clamp(2.4rem,3.3vw,3.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;}
 .pe-cta p{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.72);margin-top:14px;}
-.pe-cta-btn{display:inline-block;margin-top:2.2rem;background:#4a7fa5;color:#fff !important;padding:19px 46px;border-radius:10px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;transition:background .2s,transform .15s;}
-.pe-cta-btn:hover{background:#6b9dbd;transform:translateY(-2px);}
+.pe-cta-btn{display:inline-block;margin-top:2.2rem;background:var(--es-mark);color:var(--es-ink) !important;padding:19px 42px;border-radius:8px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b98a08,0 16px 28px -10px rgba(0,0,0,.55);transition:transform .12s,box-shadow .12s;}
+.pe-cta-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a08;}
 
 @media(max-width:760px){
   .pe-item summary{grid-template-columns:44px 1fr 36px;gap:4px 12px;padding:20px 4px;}
@@ -221,7 +231,6 @@ if(window.wcs){ wcs_do(); }
   .pe-table th,.pe-table td{padding:11px 10px;font-size:14px;}
 }
 @media(max-width:560px){
-  .pe-hero{padding:84px 5% 72px;}
   .pe-sec{padding:64px 5% 72px;}
 }
 </style>
@@ -553,7 +562,7 @@ if(window.wcs){ wcs_do(); }
   <div class="pe-cta">
     <h2>내 목표에 맞는 플랜,<br>지금 바로 확인하세요</h2>
     <p>전담 담당자가 개인 상황을 분석해 최적의 과정을 설계해 드립니다.</p>
-    <a href="/#es-form" class="pe-cta-btn">1:1 무료 상담 신청 →</a>
+    <a href="/#es-form" class="pe-cta-btn">1:1 무료 상담 신청</a>
   </div>
 
 </div>

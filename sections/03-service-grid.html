@@ -13,6 +13,12 @@
 .es3-tags{font-size:14px;font-weight:600;color:#2f6b97;line-height:1.8;margin:14px 0 0;}
 @media(max-width:900px){.es3-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:560px){.es3{padding:64px 5%;}.es3-grid{grid-template-columns:1fr;gap:2rem;}}
+/* 입체감 */
+.es3{background:#eef3f9;}
+.es3-grid{gap:1.5rem;}
+.es3-item{background:#fff;border-top-width:4px;border-radius:6px 6px 16px 16px;padding:24px 24px 26px;box-shadow:0 1px 2px rgba(26,45,74,.1),0 26px 34px -24px rgba(26,45,74,.5);transition:transform .25s,box-shadow .25s;}
+@media(hover:hover){.es3-item:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(26,45,74,.1),0 36px 44px -24px rgba(26,45,74,.55);}}
+@media(max-width:560px){.es3-grid{gap:1.25rem;}}
 </style>
 <div class="es3">
   <div class="es3-in">

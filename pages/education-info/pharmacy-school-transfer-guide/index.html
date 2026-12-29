@@ -27,6 +27,9 @@
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}
@@ -116,14 +119,14 @@ if(window.wcs){ wcs_do(); }
 <style>
 .pa{width:100%;background:#fff;font-family:'Noto Sans KR',sans-serif;color:#2b3a4f;word-break:keep-all;}
 .pa *,.pa *::before,.pa *::after{box-sizing:border-box;}
-.pa-head{background:linear-gradient(rgba(10,18,35,.78),rgba(10,18,35,.78)),url('/assets/hero-education-info.jpg') center/cover no-repeat #1a2d4a;padding:96px 6% 70px;text-align:center;}
-.pa-back{display:inline-block;color:#afd0e8;font-size:14px;margin-bottom:1.5rem;text-decoration:none;}
-.pa-badge{display:inline-block;background:rgba(107,157,189,.2);border:1px solid rgba(107,157,189,.4);color:#c4dff0;padding:7px 16px;border-radius:100px;font-size:14px;font-weight:500;margin:0 0 1.3rem;}
-.pa-head h1{font-size:clamp(2.6rem,4.2vw,3.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.32;color:#fff;margin:0 auto;max-width:860px;text-shadow:0 2px 24px rgba(0,0,0,.4);}
-.pa-desc{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.8);line-height:1.8;margin:1.2rem auto 0;max-width:720px;}
-.pa-date{font-size:14px;color:rgba(255,255,255,.55);margin:1.1rem 0 0;}
-.pa-main{padding:60px 6% 40px;}
-.pa-in{max-width:780px;margin:0 auto;}
+.pa-head{background:var(--es-ink);padding:52px max(6%, calc((100% - 860px) / 2)) 104px;text-align:left;word-break:keep-all;}
+.pa-back{display:inline-block;color:#afc4e0;font-size:14px;margin-bottom:1.8rem;text-decoration:none;}
+.pa-badge{display:inline-block;color:var(--es-mark);font-size:15px;font-weight:700;margin:0 0 .8rem;}
+.pa-head h1{font-family:var(--es-display);font-size:clamp(2.5rem,3.3vw,3.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;margin:0;}
+.pa-desc{font-size:clamp(15px,1.6vw,17px);color:#dbe5f3;line-height:1.9;margin:1.4rem 0 0;text-wrap:pretty;}
+.pa-date{font-size:14px;color:#8fa4c4;margin:1.1rem 0 0;}
+.pa-main{background:var(--es-desk);padding:0 4% 56px;}
+.pa-in{position:relative;top:-52px;max-width:860px;margin:0 auto -52px;background:#fff;border-radius:8px;box-shadow:var(--es-lift);padding:48px 44px;}
 .pa-body{font-size:17px;line-height:1.95;color:#33445a;}
 .pa-body p{margin:0 0 1.3rem;}
 .pa-body h2{font-size:clamp(2.1rem,2.6vw,2.5rem);font-weight:800;color:#1a2d4a;margin:2.8rem 0 1rem;letter-spacing:-.03em;line-height:1.4;}
@@ -144,13 +147,13 @@ if(window.wcs){ wcs_do(); }
 .pa-related a{display:block;padding:14px 4px;border-top:1px solid #d6e3ee;font-size:16px;font-weight:700;color:#1a2d4a;text-decoration:none;}
 .pa-related a:last-child{border-bottom:1px solid #d6e3ee;}
 .pa-related a:hover{color:#2f6b97;}
-.pa-cta{background:#1a2d4a;padding:72px 6%;text-align:center;margin-top:40px;}
-.pa-cta h2{font-size:clamp(2.2rem,3.4vw,2.9rem);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.4;margin:0 0 .9rem;}
+.pa-cta{background:var(--es-ink);padding:72px 6%;text-align:center;}
+.pa-cta h2{font-family:var(--es-display);font-size:clamp(2.2rem,3.2vw,2.9rem);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.45;margin:0 0 .9rem;}
 .pa-cta p{color:rgba(255,255,255,.72);font-size:17px;margin:0 0 1.8rem;}
-.pa-cta a{display:inline-block;background:#4a7fa5;color:#fff;font-weight:700;font-size:17px;padding:16px 38px;border-radius:10px;text-decoration:none;margin:4px 6px;}
-.pa-cta a:hover{background:#6b9dbd;}
-.pa-cta a.ghost{background:transparent;border:2px solid rgba(175,208,232,.5);color:#afd0e8;padding:14px 36px;}
-@media(max-width:560px){.pa-head{padding:80px 5% 52px;}.pa-main{padding:40px 5% 30px;}.pa-body{font-size:16px;}.pa-body table{font-size:14px;}.pa-body th,.pa-body td{padding:10px 8px;}}
+.pa-cta a{display:inline-block;background:var(--es-mark);color:var(--es-ink);box-shadow:0 5px 0 #b98a08;font-weight:700;font-size:17px;padding:16px 36px;border-radius:8px;text-decoration:none;margin:4px 6px;}
+.pa-cta a:hover{background:#ffd566;}
+.pa-cta a.ghost{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.45);color:#fff;padding:15px 34px;}
+@media(max-width:560px){.pa-head{padding:36px 6% 88px;}.pa-main{padding:0 3% 36px;}.pa-in{padding:28px 18px;}.pa-body{font-size:16px;}.pa-body table{font-size:14px;}.pa-body th,.pa-body td{padding:10px 8px;}}
 </style>
 <div class="pa">
 <div class="pa-head"><a class="pa-back" href="/pages/education-info/">← 교육정보</a><br><span class="pa-badge">편입</span><h1>약대 편입 총정리: 학점은행제 지원자격·선수과목·전형 비교 (2027학년도 대비)</h1><p class="pa-desc">약대 편입은 학교마다 경쟁률이 8대 1에서 100대 1 이상까지 갈려요. 14개 대학의 모집인원, 학점은행제 지원 경로, 선수과목, 전형 배점과 2027학년도 변경점을 원문 기준으로 정리했어요.</p><p class="pa-date">게시 2026.10.22</p></div>
@@ -248,7 +251,7 @@ if(window.wcs){ wcs_do(); }
 <p class="pa-source">출처·기준: 경희대·연세대·한양대(ERICA)·삼육대·경성대·충북대·전남대·제주대·전북대·경상국립대·충남대 2026학년도 편입학 모집요강, 경성대 2027학년도 편입학모집 약학과 선발 기본계획(안)(2026.3.30)·기본계획(안)(2026.6.1), 충북대·충남대·경상국립대·강원대·전북대 2027학년도 편입학 기본계획, 서울대 2027학년도 학사편입 모집예정인원 공지(2026.5.14), 진학어플라이·유웨이 경쟁률 서비스(2026학년도), 삼육대 보도(2025.12.19), 국가평생교육진흥원 학점은행제(cb.or.kr), 2026년 10월 기준 (2027학년도 모집요강은 2026년 11~12월 공고)</p>
 <p class="pa-notice">학점은행제 규정과 일정은 개정될 수 있어요. 신청 전에 국가평생교육진흥원 학점은행제의 최신 안내를 확인하거나 상담으로 현재 기준을 확인해 주세요.</p>
 <div class="pa-related"><h2>함께 보면 좋은 글</h2><a href="/pages/education-info/pharmacy-transfer-prerequisite-courses/">약대 편입 선수과목: 학점은행제로 이수하는 방법과 학교별 인정 기준</a><a href="/pages/education-info/vet-school-transfer-guide/">수의대 편입 총정리: 학점은행제 지원자격·전형·영어 기준 (2027학년도 대비)</a><a href="/pages/education-info/kyunghee-transfer-credit-bank/">경희대 편입 지원자격·전형방법: 학점은행제 전문학사로 지원할 수 있나요?</a></div></div></div>
-<div class="pa-cta"><h2>내 상황에 맞는 계획이 궁금하다면</h2><p>보유 학점과 목표를 알려 주시면 가장 빠른 경로를 1:1로 설계해 드립니다.</p><a href="/#es-form">1:1 무료 상담 신청 →</a><a class="ghost" href="/pages/education-info/">교육정보 더 보기</a></div>
+<div class="pa-cta"><h2>내 상황에 맞는 계획이 궁금하다면</h2><p>보유 학점과 목표를 알려 주시면 가장 빠른 경로를 1:1로 설계해 드립니다.</p><a href="/#es-form">1:1 무료 상담 신청</a><a class="ghost" href="/pages/education-info/">교육정보 더 보기</a></div>
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "약대 편입 총정리: 학점은행제 지원자격·선수과목·전형 비교 (2027학년도 대비)", "description": "약대 편입은 학교마다 경쟁률이 8대 1에서 100대 1 이상까지 갈려요. 14개 대학의 모집인원, 학점은행제 지원 경로, 선수과목, 전형 배점과 2027학년도 변경점을 원문 기준으로 정리했어요.", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Organization", "name": "에듀솔루션"}, "publisher": {"@type": "Organization", "name": "에듀솔루션", "logo": {"@type": "ImageObject", "url": "https://edu-solution.co.kr/assets/logo.png"}}, "mainEntityOfPage": "https://edu-solution.co.kr/pages/education-info/pharmacy-school-transfer-guide/"}</script>
 

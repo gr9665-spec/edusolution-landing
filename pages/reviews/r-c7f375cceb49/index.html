@@ -27,6 +27,9 @@
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}
@@ -115,13 +118,13 @@ if(window.wcs){ wcs_do(); }
 
 <style>
 .pp{width:100%;background:#fff;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box;}
-.pp-head{background:#1a2d4a;padding:80px 6% 60px;text-align:center;}
-.pp-back{display:inline-block;color:#afd0e8;font-size:14px;margin-bottom:1.6rem;}
-.pp-badge{display:inline-block;background:rgba(107,157,189,.18);border:1px solid rgba(107,157,189,.35);color:#afd0e8;padding:8px 18px;border-radius:100px;font-size:14px;font-weight:500;margin:0 0 1.4rem;}
-.pp-head h1{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#fff;margin:0 auto 1rem;max-width:860px;word-break:keep-all;}
-.pp-sub{font-size:clamp(15px,1.8vw,19px);color:rgba(255,255,255,.7);margin:0;}
-.pp-main{padding:60px 6% 70px;}
-.pp-in{max-width:760px;margin:0 auto;}
+.pp-head{background:var(--es-ink);padding:52px max(6%, calc((100% - 860px) / 2)) 104px;text-align:left;word-break:keep-all;}
+.pp-back{display:inline-block;color:#afc4e0;font-size:14px;margin-bottom:1.8rem;text-decoration:none;}
+.pp-badge{display:inline-block;color:var(--es-mark);font-size:15px;font-weight:700;margin:0 0 .8rem;}
+.pp-head h1{font-family:var(--es-display);font-size:clamp(2.5rem,3.3vw,3.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;margin:0;}
+.pp-sub{font-size:clamp(15px,1.6vw,17px);color:#dbe5f3;line-height:1.9;margin:1.2rem 0 0;}
+.pp-main{background:var(--es-desk);padding:0 4% 56px;}
+.pp-in{position:relative;top:-52px;max-width:860px;margin:0 auto -52px;background:#fff;border-radius:8px;box-shadow:var(--es-lift);padding:48px 44px;}
 .pp-cover{margin:0 0 2.4rem;border-radius:16px;overflow:hidden;background:#eef3f8;}
 .pp-cover img{display:block;width:100%;height:auto;}
 .pp-body{font-size:17px;line-height:2;color:#33445a;word-break:keep-all;}
@@ -137,21 +140,21 @@ if(window.wcs){ wcs_do(); }
 .pp-body figure{margin:0 0 1.6rem;}
 .pp-body img{display:block;max-width:100%;height:auto;border-radius:12px;}
 .pp-body figcaption{font-size:14px;color:#8a9ab0;margin-top:.5rem;text-align:center;}
-.pp-cta{background:#1a2d4a;padding:70px 6%;text-align:center;}
+.pp-cta{background:var(--es-ink);padding:70px 6%;text-align:center;}
 .pp-cta p{color:rgba(255,255,255,.6);font-size:17px;margin:0 0 2rem;}
-.pp-cta .pp-cta-t{font-size:clamp(2.2rem,3.4vw,2.8rem);font-weight:900;color:#fff;letter-spacing:-.04em;margin:0 0 1rem;}
+.pp-cta .pp-cta-t{font-family:var(--es-display);font-size:clamp(2.2rem,3.2vw,2.8rem);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.45;margin:0 0 1rem;}
 .pp-cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
-.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 40px;border-radius:10px;}
-.pp-cta .pp-go{background:#4a7fa5;color:#fff;}
-.pp-cta .pp-go:hover{background:#6b9dbd;}
-.pp-cta .pp-more{background:transparent;color:#afd0e8;border:2px solid rgba(175,208,232,.5);padding:14px 38px;}
+.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 36px;border-radius:8px;}
+.pp-cta .pp-go{background:var(--es-mark);color:var(--es-ink);box-shadow:0 5px 0 #b98a08;}
+.pp-cta .pp-go:hover{background:#ffd566;}
+.pp-cta .pp-more{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:15px 34px;}
 .pp-cta .pp-more:hover{background:rgba(255,255,255,.08);}
-@media(max-width:560px){.pp-head{padding:60px 5% 44px;}.pp-main{padding:40px 5% 50px;}.pp-body{font-size:16px;}}
+@media(max-width:560px){.pp-head{padding:36px 6% 88px;}.pp-main{padding:0 3% 36px;}.pp-in{padding:24px 18px;}.pp-body{font-size:16px;}}
 </style>
 <div class="pp">
 <div class="pp-head"><a class="pp-back" href="/pages/reviews/">← 수강생 후기 전체 보기</a><br><span class="pp-badge">편입</span><h1>인서울 편입 성공! 3관왕 달성</h1><p class="pp-sub">윤○○ 님 / 낮은 GPA 보완하면서 필답고사 준비 후 합격!</p></div>
 <div class="pp-main"><div class="pp-in"><figure class="pp-cover"><img src="/assets/proof/notion-8c1007e80f5f.jpg" alt="인서울 편입 성공! 3관왕 달성" loading="eager" decoding="async"></figure><div class="pp-body"><figure><img src="/assets/proof/notion-5de7d86e4a34.jpg" alt="" loading="lazy" decoding="async"></figure><p>편입을 준비하기로 마음먹었지만, 가장 큰 고민은 역시 성적이었어요. GPA가 높은 편이 아니라 원하는 대학에 지원할 수 있을지 걱정됐고, 어떤 전형으로 준비해야 유리할지도 잘 몰랐습니다.</p><p>그래서 여러 곳에서 상담을 받아봤는데, 에듀솔루션이 가장 구체적으로 방향을 잡아줬어요. 단순히 편입을 할 수 있다고 이야기하는 게 아니라 제 성적과 상황을 고려해서 어떤 부분을 보완해야 하는지, 몇 학기에 어떤 과목을 이수해야 하는지 처음 상담부터 자세히 설명해 주셨습니다.</p><p>덕분에 막연했던 준비 과정이 조금씩 명확해졌어요. 무엇을 먼저 해야 할지 알게 되니 불필요하게 시간을 낭비하지 않고 학점 관리와 편입 준비에 집중할 수 있었습니다. 💪</p><p>특히 낮은 GPA가 걱정이었는데, 제 상황에 맞는 학점 관리 계획을 세우고 편입 준비를 병행할 수 있도록 안내받은 점이 큰 도움이 됐어요. 무조건 열심히 하는 것보다 나에게 맞는 전략을 세우는 게 중요하다는 걸 느꼈습니다.</p><p>그렇게 준비한 결과, 정말 감사하게도 인서울 대학 3곳에 합격할 수 있었어요! 🎉 처음에는 성적 때문에 자신감이 많이 떨어져 있었는데, 좋은 결과를 얻고 나니 끝까지 도전하길 잘했다는 생각이 듭니다.</p><p>편입은 개인마다 성적이나 지원 조건이 다르기 때문에 처음부터 본인에게 맞는 계획을 세우는 게 중요하다고 생각해요. 저처럼 GPA 때문에 고민하고 있다면 포기하기 전에 가능한 전형과 준비 방향부터 확인해 보셨으면 좋겠습니다.</p><p>처음 상담부터 구체적인 계획을 세울 수 있도록 도와주신 선생님께 감사드립니다. 😊</p></div></div></div>
-<div class="pp-cta"><p class="pp-cta-t">나도 이런 후기의 주인공이 되고 싶다면</p><p>내 상황에 맞는 학점 계획을 1:1로 설계해 드립니다.</p><div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청 →</a><a class="pp-more" href="/pages/reviews/">후기 더보기</a></div></div>
+<div class="pp-cta"><p class="pp-cta-t">나도 이런 후기의 주인공이 되고 싶다면</p><p>내 상황에 맞는 학점 계획을 1:1로 설계해 드립니다.</p><div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청</a><a class="pp-more" href="/pages/reviews/">후기 더보기</a></div></div>
 </div>
 
 <style>
