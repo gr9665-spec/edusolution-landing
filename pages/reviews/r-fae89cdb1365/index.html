@@ -27,6 +27,9 @@
 html{font-size:10px;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 *,*::before,*::after{box-sizing:border-box}
 h1,h2,h3,h4,h5,h6{font-family:'Noto Sans KR',sans-serif}
+/* 디자인 토큰: 제목 글꼴, 색, 떠 있는 정도 2단계 */
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--es-display:'GmarketSans','Noto Sans KR',sans-serif;--es-ink:#14294a;--es-blue:#1668ad;--es-mark:#ffc93c;--es-desk:#e8eef6;--es-rest:0 1px 2px rgba(20,41,74,.10),0 8px 18px -10px rgba(20,41,74,.28);--es-lift:0 1px 2px rgba(20,41,74,.10),0 14px 26px -12px rgba(20,41,74,.26),0 36px 52px -30px rgba(20,41,74,.34)}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;background-color:#fff}
 p{margin:0 0 10px}
 a{color:#337ab7;text-decoration:none}
@@ -115,13 +118,13 @@ if(window.wcs){ wcs_do(); }
 
 <style>
 .pp{width:100%;background:#fff;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box;}
-.pp-head{background:#1a2d4a;padding:80px 6% 60px;text-align:center;}
-.pp-back{display:inline-block;color:#afd0e8;font-size:14px;margin-bottom:1.6rem;}
-.pp-badge{display:inline-block;background:rgba(107,157,189,.18);border:1px solid rgba(107,157,189,.35);color:#afd0e8;padding:8px 18px;border-radius:100px;font-size:14px;font-weight:500;margin:0 0 1.4rem;}
-.pp-head h1{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#fff;margin:0 auto 1rem;max-width:860px;word-break:keep-all;}
-.pp-sub{font-size:clamp(15px,1.8vw,19px);color:rgba(255,255,255,.7);margin:0;}
-.pp-main{padding:60px 6% 70px;}
-.pp-in{max-width:760px;margin:0 auto;}
+.pp-head{background:var(--es-ink);padding:52px max(6%, calc((100% - 860px) / 2)) 104px;text-align:left;word-break:keep-all;}
+.pp-back{display:inline-block;color:#afc4e0;font-size:14px;margin-bottom:1.8rem;text-decoration:none;}
+.pp-badge{display:inline-block;color:var(--es-mark);font-size:15px;font-weight:700;margin:0 0 .8rem;}
+.pp-head h1{font-family:var(--es-display);font-size:clamp(2.5rem,3.3vw,3.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;margin:0;}
+.pp-sub{font-size:clamp(15px,1.6vw,17px);color:#dbe5f3;line-height:1.9;margin:1.2rem 0 0;}
+.pp-main{background:var(--es-desk);padding:0 4% 56px;}
+.pp-in{position:relative;top:-52px;max-width:860px;margin:0 auto -52px;background:#fff;border-radius:8px;box-shadow:var(--es-lift);padding:48px 44px;}
 .pp-cover{margin:0 0 2.4rem;border-radius:16px;overflow:hidden;background:#eef3f8;}
 .pp-cover img{display:block;width:100%;height:auto;}
 .pp-body{font-size:17px;line-height:2;color:#33445a;word-break:keep-all;}
@@ -137,21 +140,21 @@ if(window.wcs){ wcs_do(); }
 .pp-body figure{margin:0 0 1.6rem;}
 .pp-body img{display:block;max-width:100%;height:auto;border-radius:12px;}
 .pp-body figcaption{font-size:14px;color:#8a9ab0;margin-top:.5rem;text-align:center;}
-.pp-cta{background:#1a2d4a;padding:70px 6%;text-align:center;}
+.pp-cta{background:var(--es-ink);padding:70px 6%;text-align:center;}
 .pp-cta p{color:rgba(255,255,255,.6);font-size:17px;margin:0 0 2rem;}
-.pp-cta .pp-cta-t{font-size:clamp(2.2rem,3.4vw,2.8rem);font-weight:900;color:#fff;letter-spacing:-.04em;margin:0 0 1rem;}
+.pp-cta .pp-cta-t{font-family:var(--es-display);font-size:clamp(2.2rem,3.2vw,2.8rem);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.45;margin:0 0 1rem;}
 .pp-cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
-.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 40px;border-radius:10px;}
-.pp-cta .pp-go{background:#4a7fa5;color:#fff;}
-.pp-cta .pp-go:hover{background:#6b9dbd;}
-.pp-cta .pp-more{background:transparent;color:#afd0e8;border:2px solid rgba(175,208,232,.5);padding:14px 38px;}
+.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 36px;border-radius:8px;}
+.pp-cta .pp-go{background:var(--es-mark);color:var(--es-ink);box-shadow:0 5px 0 #b98a08;}
+.pp-cta .pp-go:hover{background:#ffd566;}
+.pp-cta .pp-more{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:15px 34px;}
 .pp-cta .pp-more:hover{background:rgba(255,255,255,.08);}
-@media(max-width:560px){.pp-head{padding:60px 5% 44px;}.pp-main{padding:40px 5% 50px;}.pp-body{font-size:16px;}}
+@media(max-width:560px){.pp-head{padding:36px 6% 88px;}.pp-main{padding:0 3% 36px;}.pp-in{padding:24px 18px;}.pp-body{font-size:16px;}}
 </style>
 <div class="pp">
 <div class="pp-head"><a class="pp-back" href="/pages/reviews/">← 수강생 후기 전체 보기</a><br><span class="pp-badge">편입</span><h1>명지대학교 편입 합격 후기｜학점은행제로 경영정보학과 합격</h1><p class="pp-sub">2026학년도 명지대학교 편입 합격 소식</p></div>
 <div class="pp-main"><div class="pp-in"><figure class="pp-cover"><img src="/assets/proof/notion-f64daf58484a.jpg" alt="명지대학교 편입 합격 후기｜학점은행제로 경영정보학과 합격" loading="eager" decoding="async"></figure><div class="pp-body"><p>안녕하세요. 에듀솔루션 희경쌤입니다. 😊</p><p>오늘은 반가운 합격 소식을 전해드립니다!</p><p>함께 편입을 준비했던 학습자분께서 <strong>2026학년도 명지대학교 경영정보학과 편입학에 합격</strong>하셨습니다. 그동안의 노력이 좋은 결과로 이어져 저 역시 무척 기쁩니다.</p><p>편입을 처음 알아볼 때는 지원 자격부터 학점 이수, 대학별 모집 요강까지 확인해야 할 사항이 많습니다. 이번 사례를 통해 목표에 맞는 계획을 세우는 과정이 얼마나 중요한지 다시 한번 느끼게 되었습니다.</p><h2>2. 편입 준비의 첫걸음은 지원 자격 확인</h2><p>학점은행제는 최종 학력과 기존에 보유한 학점에 따라 편입에 필요한 학력 조건을 갖추는 데 활용할 수 있는 제도입니다.</p><p>다만 대학마다 지원 자격과 전형 방법이 다르므로, 무작정 학점을 이수하기보다는 희망하는 학교의 모집 요강부터 확인하는 것이 우선입니다.</p><p>특히 일반편입과 학사편입은 요구하는 학력 조건이 다르기 때문에 본인에게 적합한 전형을 선택하고, 이에 맞춰 학습 일정을 계획해야 합니다.</p><h2>3. 명지대학교 편입을 계획하고 있다면</h2><p>편입을 준비할 때는 다음 사항을 먼저 점검해 보세요.</p><ul><li><strong>지원 자격:</strong> 현재 학력으로 지원할 수 있는 전형 확인</li><li><strong>학점 설계:</strong> 기존 학점과 학력에 따른 부족 학점 파악</li><li><strong>전형 분석:</strong> 목표 대학의 모집 요강 및 평가 요소 확인</li><li><strong>일정 관리:</strong> 학점 이수, 학위 취득, 원서 접수 일정 점검</li></ul><p>개인별 학력과 준비 상황에 따라 효율적인 방법은 달라질 수 있습니다. 따라서 자신의 조건을 정확히 파악한 뒤 실행 가능한 계획을 세우는 것이 중요합니다.</p><h2>4. 새로운 목표를 준비하는 분들께</h2><p>명지대학교 합격이라는 좋은 소식을 전해 주신 학습자분께 진심으로 축하의 말씀을 드립니다. 앞으로의 대학 생활도 응원하겠습니다! 🎉</p><p>현재 학력 때문에 편입을 망설이고 있거나, 학점은행제를 통해 지원 자격을 갖추고 싶다면 먼저 자신의 상황에서 가능한 방법부터 알아보세요.</p><p><strong>학점은행제 희경쌤이 최종 학력과 목표 대학에 맞춰 학습 방향을 안내해 드리겠습니다.</strong></p><p>📩 편입 및 학력 개선 관련 상담은 홈페이지를 통해 신청하실 수 있습니다.</p><p>#명지대학교편입 #명지대편입 #명지대학교합격 #편입합격후기 #학점은행제편입 #학점은행제 #경영정보학과 #편입준비 #학력개선</p></div></div></div>
-<div class="pp-cta"><p class="pp-cta-t">나도 이런 후기의 주인공이 되고 싶다면</p><p>내 상황에 맞는 학점 계획을 1:1로 설계해 드립니다.</p><div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청 →</a><a class="pp-more" href="/pages/reviews/">후기 더보기</a></div></div>
+<div class="pp-cta"><p class="pp-cta-t">나도 이런 후기의 주인공이 되고 싶다면</p><p>내 상황에 맞는 학점 계획을 1:1로 설계해 드립니다.</p><div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청</a><a class="pp-more" href="/pages/reviews/">후기 더보기</a></div></div>
 </div>
 
 <style>

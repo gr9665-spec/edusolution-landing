@@ -5,27 +5,34 @@
 .pr *,.pr *::before,.pr *::after{box-sizing:border-box;}
 :where(.pr) :is(h1,h2,h3,p,ol,ul){margin:0;padding:0;}
 
-/* 히어로 */
-.pr-hero{background:linear-gradient(rgba(10,18,35,.64),rgba(10,18,35,.64)),url('/assets/hero-reviews.jpg') center/cover no-repeat #1a2d4a;padding:120px 6% 110px;text-align:center;}
-.pr-hero h1{font-size:clamp(3rem,5vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45);}
-.pr-hero h1 span{color:#a0cde0;}
-.pr-hero-sub{font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.78);line-height:1.85;margin:1.6rem auto 0;max-width:640px;}
+/* 히어로: 글은 남색 면, 사진은 덮개 없이 오른쪽 */
+.pr-hero{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center;background:var(--es-ink);padding:80px 6% 80px max(5vw, calc((100vw - 1200px) / 2 + 60px));}
+.pr-hero::after{content:'';position:absolute;top:0;right:0;bottom:0;width:44%;background:url('/assets/hero-reviews.jpg') center/cover no-repeat;}
+.pr-hero::before{content:'';position:absolute;top:0;bottom:0;right:calc(44% - 64px);width:64px;z-index:1;background:linear-gradient(90deg,rgba(6,15,32,.6),rgba(6,15,32,0));}
+.pr-hero h1{font-family:var(--es-display);font-size:clamp(2.8rem,3.5vw,4.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:#fff;max-width:min(580px,47vw);text-wrap:balance;}
+.pr-hero-sub{font-size:clamp(15px,1.4vw,17px);color:#dbe5f3;line-height:1.95;margin-top:2rem;max-width:min(520px,47vw);text-wrap:pretty;}
+@media(max-width:760px){
+  .pr-hero{min-height:0;padding:0 6% 48px;}
+  .pr-hero::after{position:static;order:-1;width:auto;height:200px;margin:0 -7vw 30px;}
+  .pr-hero::before{display:none;}
+  .pr-hero h1,.pr-hero-sub{max-width:none;}
+}
 
 /* 섹션 공통 */
 .pr-sec{padding:92px 6%;}
 .pr-sec-in{max-width:1100px;margin:0 auto;}
-.pr-h2{font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#1a2d4a;}
+.pr-h2{font-family:var(--es-display);font-size:clamp(2.5rem,3.2vw,3.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:var(--es-ink);}
 .pr-lead{font-size:17px;line-height:1.85;color:#4a5a6a;margin-top:14px;max-width:640px;}
 
 /* 후기 목록 */
-.pr-reviews{background:#f4f7fb;}
+.pr-reviews{background:var(--es-desk);}
 .pr-filter{display:flex;flex-wrap:wrap;gap:10px;margin:2.2rem 0 2.5rem;}
 .pr-chip{background:#fff;border:1px solid rgba(74,127,165,.25);color:#4a7fa5;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;padding:11px 22px;border-radius:100px;cursor:pointer;transition:all .2s;}
 .pr-chip:hover{border-color:#4a7fa5;}
 .pr-chip.on{background:#1a2d4a;border-color:#1a2d4a;color:#fff;}
 .pr-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;}
-.pr-card{display:flex;flex-direction:column;background:#fff;border-radius:18px;border:1px solid rgba(74,127,165,.1);overflow:hidden;color:inherit;text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s;}
-.pr-card:hover,.pr-card:focus-visible{border-color:rgba(74,127,165,.3);transform:translateY(-6px);box-shadow:0 20px 56px rgba(74,127,165,.12);}
+.pr-card{display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:var(--es-rest);overflow:hidden;color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s;}
+.pr-card:hover,.pr-card:focus-visible{transform:translateY(-8px);box-shadow:var(--es-lift);}
 .pr-card.pr-hide,.pr-card.pr-off{display:none;}
 .pr-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:40px;}
 .pr-pager:empty{display:none;}
@@ -38,29 +45,27 @@
 .pr-img img{display:block;width:100%;height:100%;object-fit:cover;}
 .pr-body{display:flex;flex-direction:column;flex:1;padding:1.25rem 1.4rem 1.3rem;}
 .pr-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:18px;font-weight:800;line-height:1.45;letter-spacing:-.02em;color:#1a2d4a;margin:0 0 .5rem;}
-.pr-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.7;color:#5a6c80;margin:0 0 auto;padding-bottom:1rem;}
-.pr-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#8a9ab0;}
+.pr-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.7;color:#5a6c80;margin:0 0 1rem;}
+.pr-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#8a9ab0;}
 .pr-cat{background:#eef3f8;color:#2f6b97;font-size:12px;font-weight:700;padding:5px 11px;border-radius:7px;white-space:nowrap;}
 
 /* 후기에서 공통으로 나온 말 */
-.pr-why-list{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:44px;}
-.pr-why-item{border-top:3px solid #1a2d4a;padding-top:20px;}
-.pr-why-n{font-size:14px;font-weight:800;color:#4a7fa5;}
+.pr-why-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:44px;}
+.pr-why-item{background:#fff;border-radius:8px;border-top:5px solid var(--es-blue);padding:24px 22px 26px;box-shadow:var(--es-lift);}
 .pr-why-t{font-size:20px;font-weight:800;color:#1a2d4a;line-height:1.4;margin-top:6px;}
 .pr-why-d{font-size:16px;line-height:1.85;color:#4a5a6a;margin-top:10px;}
 
 /* CTA */
-.pr-cta{background:#1a2d4a;padding:88px 6%;text-align:center;}
-.pr-cta h2{font-size:clamp(2.4rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#fff;}
+.pr-cta{background:var(--es-ink);padding:88px 6%;text-align:center;}
+.pr-cta h2{font-family:var(--es-display);font-size:clamp(2.4rem,3.3vw,3.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;}
 .pr-cta p{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.72);margin-top:14px;}
-.pr-cta-btn{display:inline-block;margin-top:2.2rem;background:#4a7fa5;color:#fff !important;padding:19px 46px;border-radius:10px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;transition:background .2s,transform .15s;}
-.pr-cta-btn:hover{background:#6b9dbd;transform:translateY(-2px);}
+.pr-cta-btn{display:inline-block;margin-top:2.2rem;background:var(--es-mark);color:var(--es-ink) !important;padding:19px 42px;border-radius:8px;font-size:clamp(15px,1.8vw,18px);font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b98a08,0 16px 28px -10px rgba(0,0,0,.55);transition:transform .12s,box-shadow .12s;}
+.pr-cta-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a08;}
 
 @media(min-width:600px){.pr-grid{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:1100px){.pr-grid{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:900px){.pr-why-list{grid-template-columns:1fr 1fr;gap:2.2rem 1.6rem;}}
 @media(max-width:560px){
-  .pr-hero{padding:84px 5% 72px;}
   .pr-sec{padding:64px 5%;}
   .pr-why-list{grid-template-columns:1fr;gap:1.8rem;}
 }
@@ -91,22 +96,18 @@
       <p class="pr-lead">수강생분들이 가장 많이 이야기해 주신 네 가지입니다.</p>
       <div class="pr-why-list">
         <div class="pr-why-item">
-          <p class="pr-why-n">01</p>
           <h3 class="pr-why-t">과제 일정 관리</h3>
           <p class="pr-why-d">마감일마다 먼저 알려드려서 놓치는 과제 없이 진행할 수 있어요.</p>
         </div>
         <div class="pr-why-item">
-          <p class="pr-why-n">02</p>
           <h3 class="pr-why-t">서류·행정 대행</h3>
           <p class="pr-why-d">복잡한 서류와 신청 절차는 담당자가 챙기고, 수강생은 공부에 집중해요.</p>
         </div>
         <div class="pr-why-item">
-          <p class="pr-why-n">03</p>
           <h3 class="pr-why-t">맞춤 학습 설계</h3>
           <p class="pr-why-d">보유 학점과 자격증을 바탕으로 학기별 수강 계획까지 처음 상담에서 설계해요.</p>
         </div>
         <div class="pr-why-item">
-          <p class="pr-why-n">04</p>
           <h3 class="pr-why-t">끝까지 같은 담당자</h3>
           <p class="pr-why-d">상담부터 졸업까지 한 명의 담당자가 책임지고 함께합니다.</p>
         </div>
@@ -117,7 +118,7 @@
   <div class="pr-cta">
     <h2>다음 후기의 주인공은<br>당신일 차례예요</h2>
     <p>전담 담당자가 내 상황에 맞는 최적의 플랜을 설계해 드립니다.</p>
-    <a href="/#es-form" class="pr-cta-btn">1:1 무료 상담 신청 →</a>
+    <a href="/#es-form" class="pr-cta-btn">1:1 무료 상담 신청</a>
   </div>
 
 </div>

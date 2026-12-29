@@ -9,13 +9,13 @@ from .render import DEFAULT_IMAGE, GOAL_LABELS, esc, url_path
 
 POST_CSS = """<style>
 .pp{width:100%;background:#fff;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box;}
-.pp-head{background:#1a2d4a;padding:80px 6% 60px;text-align:center;}
-.pp-back{display:inline-block;color:#afd0e8;font-size:14px;margin-bottom:1.6rem;}
-.pp-badge{display:inline-block;background:rgba(107,157,189,.18);border:1px solid rgba(107,157,189,.35);color:#afd0e8;padding:8px 18px;border-radius:100px;font-size:14px;font-weight:500;margin:0 0 1.4rem;}
-.pp-head h1{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#fff;margin:0 auto 1rem;max-width:860px;word-break:keep-all;}
-.pp-sub{font-size:clamp(15px,1.8vw,19px);color:rgba(255,255,255,.7);margin:0;}
-.pp-main{padding:60px 6% 70px;}
-.pp-in{max-width:760px;margin:0 auto;}
+.pp-head{background:var(--es-ink);padding:52px max(6%, calc((100% - 860px) / 2)) 104px;text-align:left;word-break:keep-all;}
+.pp-back{display:inline-block;color:#afc4e0;font-size:14px;margin-bottom:1.8rem;text-decoration:none;}
+.pp-badge{display:inline-block;color:var(--es-mark);font-size:15px;font-weight:700;margin:0 0 .8rem;}
+.pp-head h1{font-family:var(--es-display);font-size:clamp(2.5rem,3.3vw,3.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#fff;margin:0;}
+.pp-sub{font-size:clamp(15px,1.6vw,17px);color:#dbe5f3;line-height:1.9;margin:1.2rem 0 0;}
+.pp-main{background:var(--es-desk);padding:0 4% 56px;}
+.pp-in{position:relative;top:-52px;max-width:860px;margin:0 auto -52px;background:#fff;border-radius:8px;box-shadow:var(--es-lift);padding:48px 44px;}
 .pp-cover{margin:0 0 2.4rem;border-radius:16px;overflow:hidden;background:#eef3f8;}
 .pp-cover img{display:block;width:100%;height:auto;}
 .pp-body{font-size:17px;line-height:2;color:#33445a;word-break:keep-all;}
@@ -31,16 +31,16 @@ POST_CSS = """<style>
 .pp-body figure{margin:0 0 1.6rem;}
 .pp-body img{display:block;max-width:100%;height:auto;border-radius:12px;}
 .pp-body figcaption{font-size:14px;color:#8a9ab0;margin-top:.5rem;text-align:center;}
-.pp-cta{background:#1a2d4a;padding:70px 6%;text-align:center;}
+.pp-cta{background:var(--es-ink);padding:70px 6%;text-align:center;}
 .pp-cta p{color:rgba(255,255,255,.6);font-size:17px;margin:0 0 2rem;}
-.pp-cta .pp-cta-t{font-size:clamp(2.2rem,3.4vw,2.8rem);font-weight:900;color:#fff;letter-spacing:-.04em;margin:0 0 1rem;}
+.pp-cta .pp-cta-t{font-family:var(--es-display);font-size:clamp(2.2rem,3.2vw,2.8rem);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.45;margin:0 0 1rem;}
 .pp-cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
-.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 40px;border-radius:10px;}
-.pp-cta .pp-go{background:#4a7fa5;color:#fff;}
-.pp-cta .pp-go:hover{background:#6b9dbd;}
-.pp-cta .pp-more{background:transparent;color:#afd0e8;border:2px solid rgba(175,208,232,.5);padding:14px 38px;}
+.pp-cta a{display:inline-block;font-weight:700;font-size:17px;padding:16px 36px;border-radius:8px;}
+.pp-cta .pp-go{background:var(--es-mark);color:var(--es-ink);box-shadow:0 5px 0 #b98a08;}
+.pp-cta .pp-go:hover{background:#ffd566;}
+.pp-cta .pp-more{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:15px 34px;}
 .pp-cta .pp-more:hover{background:rgba(255,255,255,.08);}
-@media(max-width:560px){.pp-head{padding:60px 5% 44px;}.pp-main{padding:40px 5% 50px;}.pp-body{font-size:16px;}}
+@media(max-width:560px){.pp-head{padding:36px 6% 88px;}.pp-main{padding:0 3% 36px;}.pp-in{padding:24px 18px;}.pp-body{font-size:16px;}}
 </style>"""
 
 
@@ -57,7 +57,7 @@ def post_html(item: Mapping) -> str:
         '<div class="pp-main"><div class="pp-in">%s<div class="pp-body">%s</div></div></div>\n'
         '<div class="pp-cta"><p class="pp-cta-t">나도 이런 후기의 주인공이 되고 싶다면</p>'
         '<p>내 상황에 맞는 학점 계획을 1:1로 설계해 드립니다.</p>'
-        '<div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청 →</a>'
+        '<div class="pp-cta-row"><a class="pp-go" href="/#es-form">1:1 무료 상담 신청</a>'
         '<a class="pp-more" href="/pages/reviews/">후기 더보기</a></div></div>\n</div>'
         % (esc(GOAL_LABELS[item["category"]]), esc(item["title"]), esc(item["subtitle"]), cover, item["body"]))
 
