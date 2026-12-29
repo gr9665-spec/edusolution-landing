@@ -1,45 +1,49 @@
-<!-- 메인 특징 소개 v3 | 오른쪽 4장은 비스듬히 쌓인 종이 -->
+<!-- 메인 특징 소개 v2 | 밝은 배경, 다른 페이지와 같은 머리글 톤 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-.es1{width:100%;background:#fff;padding:80px 6% 104px;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;}
-.es1-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:center;}
-.es1 h2{font-family:var(--es-display);font-size:clamp(2.6rem,3.3vw,3.5rem);font-weight:700;line-height:1.42;letter-spacing:-.02em;color:var(--es-ink);margin:0 0 1.8rem;}
-.es1-sub{font-size:17px;line-height:1.95;color:#46566c;margin:0;max-width:440px;}
-.es1-sub strong{color:var(--es-ink);font-weight:700;}
-.es1-cards{display:flex;flex-direction:column;gap:14px;}
-.es1-card{margin-right:72px;background:#fff;border:1px solid #e2e9f2;border-radius:6px;box-shadow:var(--es-lift);padding:20px 24px;display:grid;grid-template-columns:30px 1fr;align-items:flex-start;gap:16px;}
-.es1-card:nth-child(2){margin-left:24px;margin-right:48px;}
-.es1-card:nth-child(3){margin-left:48px;margin-right:24px;}
-.es1-card:nth-child(4){margin-left:72px;margin-right:0;}
-.es1-ico{width:30px;height:30px;margin-top:2px;border-radius:5px;background:var(--es-mark);display:flex;align-items:center;justify-content:center;color:var(--es-ink);}
-.es1-ct{font-size:19px;font-weight:800;color:var(--es-ink);margin:0 0 4px;letter-spacing:-.01em;line-height:1.4;}
-.es1-cd{font-size:15.5px;color:#46566c;line-height:1.7;margin:0;}
-@media(max-width:900px){.es1-in{grid-template-columns:1fr;gap:2.8rem;}}
-@media(max-width:560px){
-  .es1{padding:56px 5% 72px;}
-  .es1-card,.es1-card:nth-child(n){margin-left:0;margin-right:0;gap:14px;padding:18px;}
-}
+.es1{width:100%;background:#fff;padding:96px 6%;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;}
+.es1-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;}
+.es1 h2{font-size:clamp(2.6rem,3.6vw,3.8rem);font-weight:800;line-height:1.3;letter-spacing:-.03em;color:#1a2d4a;margin:0 0 1.5rem;}
+.es1 h2 .ac{color:#2f6b97;}
+.es1-sub{font-size:17px;line-height:1.95;color:#4a5a6a;margin:0;max-width:480px;}
+.es1-sub strong{color:#1a2d4a;font-weight:700;}
+.es1-cards{display:flex;flex-direction:column;border-top:1px solid #d6e3ee;}
+.es1-card{border-bottom:1px solid #d6e3ee;padding:1.5rem .5rem;display:grid;grid-template-columns:48px 1fr;align-items:flex-start;gap:18px;transition:background .25s;}
+.es1-card:hover{background:#f7f9fb;}
+.es1-ico{width:48px;height:48px;border-radius:50%;background:#e4eef7;display:flex;align-items:center;justify-content:center;color:#2f6b97;}
+.es1-ct{font-size:19px;font-weight:800;color:#1a2d4a;margin:0 0 4px;letter-spacing:-.01em;line-height:1.4;}
+.es1-cd{font-size:15.5px;color:#4a5a6a;line-height:1.7;margin:0;}
+@media(max-width:900px){.es1-in{grid-template-columns:1fr;gap:2.5rem;}}
+@media(max-width:480px){.es1{padding:64px 5%;}.es1-card{gap:14px;padding:1.3rem .25rem;}.es1-ico{width:42px;height:42px;}}
+/* 입체감 */
+.es1-cards{border-top:0;background:#fff;border-radius:18px;padding:6px 26px;box-shadow:14px 14px 0 #e4eef7,0 0 0 1px #dfeaf3,0 34px 50px -28px rgba(26,45,74,.45);}
+.es1-card{border-bottom-color:#e3edf5;}
+.es1-card:last-child{border-bottom:0;}
+.es1-card:hover{background:transparent;}
+.es1-ico{background:linear-gradient(145deg,#35598a,#1a2d4a);color:#fff;box-shadow:0 9px 14px -6px rgba(26,45,74,.6),inset 0 1px 0 rgba(255,255,255,.25);}
+@media(max-width:480px){.es1-cards{padding:4px 18px;box-shadow:8px 8px 0 #e4eef7,0 0 0 1px #dfeaf3,0 24px 36px -24px rgba(26,45,74,.45);}}
 </style>
 <div class="es1">
   <div class="es1-in">
     <div>
-      <h2>성적, 기간, 행정까지<br>전부 챙기는<br>전문 담당자</h2>
+      <h2>성적, 기간, 행정까지<br>전부 챙기는<br><span class="ac">전문 담당자</span></h2>
       <p class="es1-sub">학위 취득, 대학 편입, 대학원 진학, 자격증 취득까지<br><strong>처음부터 끝까지</strong> 전담 담당자가 직접 관리합니다.<br>막히는 것 없이, 빠짐없이.</p>
     </div>
     <div class="es1-cards">
       <div class="es1-card">
-        <div class="es1-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></div>
+        <div class="es1-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></div>
         <div><h3 class="es1-ct">프리미엄 타겟 컨설팅</h3><p class="es1-cd">수의대·약대 편입, 대학원 진학까지 설계</p></div>
       </div>
       <div class="es1-card">
-        <div class="es1-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></div>
+        <div class="es1-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg></div>
         <div><h3 class="es1-ct">끝까지 같은 담당자</h3><p class="es1-cd">중간에 바뀌지 않는 고정 1:1 케어</p></div>
       </div>
       <div class="es1-card">
-        <div class="es1-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></div>
+        <div class="es1-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
         <div><h3 class="es1-ct">투명한 학점 기준</h3><p class="es1-cd">상담 단계에서 미리 정확히 안내</p></div>
       </div>
       <div class="es1-card">
-        <div class="es1-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></div>
+        <div class="es1-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
         <div><h3 class="es1-ct">검증된 후기만</h3><p class="es1-cd">실제 수강생의 솔직한 후기만 공개</p></div>
       </div>
     </div>

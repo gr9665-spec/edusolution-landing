@@ -1,66 +1,45 @@
-<!-- 섹션1 히어로 | 왼쪽 글(남색 면) + 오른쪽 사진(덮개 없음) + 이음새에 걸친 학점 기준 종이 -->
+<!-- 섹션1 이미지 히어로 | 모바일 최적화 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
-.esh{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 80px),720px);background:var(--es-ink);font-family:'Noto Sans KR',sans-serif;word-break:keep-all;}
-.esh-text{grid-column:1;grid-row:1;align-self:center;padding:72px 72px 128px max(5vw, calc((100vw - 1200px) / 2 + 60px));}
-.esh h1{font-family:var(--es-display);font-size:clamp(3rem,3.9vw,5.2rem);font-weight:700;line-height:1.32;letter-spacing:-.02em;color:#fff;margin:0 0 2.2rem;}
-.esh h1 .line2{display:block;white-space:nowrap;}
-.esh-sub{font-size:clamp(16px,1.45vw,18px);line-height:1.95;color:#dbe5f3;margin:0 0 3.2rem;max-width:500px;}
-.esh-sub strong{color:var(--es-mark);font-weight:700;white-space:nowrap;}
-.esh-btns{display:flex;gap:14px;flex-wrap:wrap;}
-.esh-bp,.esh-bs{display:inline-block;border-radius:8px;font-size:17px;font-weight:700;text-decoration:none;text-align:center;transition:transform .12s,box-shadow .12s,background-color .2s;}
-.esh-bp{background:var(--es-mark);color:var(--es-ink) !important;padding:19px 34px;box-shadow:0 5px 0 #b98a08,0 16px 28px -10px rgba(0,0,0,.55);}
-.esh-bp:hover{background:#ffd566;}
-.esh-bp:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a08,0 6px 12px -8px rgba(0,0,0,.55);}
-.esh-bs{color:#fff !important;padding:18px 28px;border:1px solid rgba(255,255,255,.45);}
-.esh-bs:hover{background:rgba(255,255,255,.1);}
-.esh-live{display:flex;align-items:center;gap:9px;margin:2.6rem 0 0;font-size:14px;color:#b9c8de;}
-.esh-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;}
-.esh-photo{grid-column:2;grid-row:1;position:relative;background:url('/assets/hero-main.jpg') 32% center/cover no-repeat;}
-.esh-photo::before{content:'';position:absolute;top:0;bottom:0;left:0;width:64px;background:linear-gradient(90deg,rgba(6,15,32,.6),rgba(6,15,32,0));}
-
-/* 학점 기준 종이: 뒤에 두 장이 겹쳐 있다 */
-.esh-stack{position:absolute;z-index:3;left:calc(50% - 44px);bottom:80px;width:290px;text-decoration:none;color:var(--es-ink);transform:rotate(-2.2deg);transition:transform .25s;}
-.esh-stack::before,.esh-stack::after{content:'';position:absolute;inset:0;border-radius:4px;}
-.esh-stack::before{background:var(--es-mark);transform:rotate(4.6deg) translate(9px,6px);box-shadow:var(--es-lift);}
-.esh-stack::after{background:#dde6f1;transform:rotate(2.2deg) translate(4px,3px);box-shadow:var(--es-rest);}
-.esh-stack:hover{transform:rotate(0deg) translateY(-4px);color:var(--es-ink);}
-.esh-sheet{display:block;position:relative;z-index:1;background:#fff;border-radius:4px;padding:22px 24px 20px;box-shadow:var(--es-rest);}
-.esh-sheet-t{display:block;font-family:var(--es-display);font-size:16px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--es-ink);}
-.esh-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #dde6f1;font-size:14px;color:#46566c;}
-.esh-row b{font-family:var(--es-display);font-size:23px;color:var(--es-blue);}
-.esh-sheet-n{display:block;margin-top:12px;font-size:12.5px;line-height:1.75;color:#5a6b82;}
-
-@media(max-width:860px){
-  .esh{grid-template-columns:minmax(0,1fr);min-height:0;}
-  .esh-photo{grid-column:1;grid-row:1;height:240px;background-position:30% center;}
-  .esh-photo::before{top:auto;right:0;width:auto;height:48px;background:linear-gradient(0deg,rgba(6,15,32,.6),rgba(6,15,32,0));}
-  .esh-text{grid-column:1;grid-row:2;padding:30px 6% 36px;}
-  .esh h1{font-size:clamp(3rem,8.6vw,4.4rem);}
-  .esh-sub{margin-bottom:2.4rem;}
-  .esh-stack{position:relative;grid-column:1;grid-row:3;left:auto;bottom:auto;justify-self:center;width:min(340px,82%);margin:0 0 92px;}
+.esh{width:100%;min-height:90vh;box-sizing:border-box;position:relative;overflow:hidden;display:flex;align-items:center;font-family:'Noto Sans KR',sans-serif;background:#1a2d4a;}
+.esh::before{content:'';position:absolute;inset:-14px;background:url('/assets/hero-main.jpg') center 30%/cover no-repeat;filter:blur(1.5px) saturate(.85);z-index:1;}
+.esh::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(7,15,33,.66),rgba(7,15,33,0) 100%),linear-gradient(180deg,rgba(12,24,48,.4) 0%,rgba(16,30,56,.46) 62%,#1a2d4a 100%);z-index:2;}
+.esh-in{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:80px 6% 180px;width:100%;box-sizing:border-box;text-align:center;}
+.esh h1{font-size:clamp(3.6rem,8vw,6.2rem);font-weight:900;line-height:1.18;letter-spacing:-.03em;color:#fff;margin:0 0 1.75rem;text-shadow:0 2px 28px rgba(0,0,0,.5);}
+.esh h1 .line2{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;color:#b7def0;display:block;font-size:105%;}
+.esh-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;padding:9px 18px;border-radius:100px;font-size:14px;font-weight:700;letter-spacing:.01em;margin:0 0 1.6rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.esh-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);}
+@media (prefers-reduced-motion:no-preference){.esh-dot{animation:eshLive 2s infinite;}}
+@keyframes eshLive{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55);}70%{box-shadow:0 0 0 9px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
+.esh-sub{word-break:keep-all;font-size:clamp(17px,2.8vw,22px);line-height:1.9;color:#fff;margin:0 0 2.5rem;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.5);}
+.esh-sub strong{white-space:nowrap;color:#b7def0;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.esh-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.esh-bp{background:#4a7fa5;color:#ffffff !important;padding:20px 42px;border-radius:10px;font-size:clamp(15px,2vw,18px);font-weight:700;border:2px solid #4a7fa5;cursor:pointer;font-family:'Noto Sans KR',sans-serif;text-decoration:none;display:inline-block;transition:background .2s,transform .15s;}
+.esh-bp:hover{background:#6b9dbd;transform:translateY(-2px);}
+.esh-bs{background:rgba(255,255,255,.12);color:#ffffff !important;padding:20px 34px;border-radius:10px;font-size:clamp(15px,2vw,18px);font-weight:700;border:2px solid rgba(255,255,255,.7);cursor:pointer;font-family:'Noto Sans KR',sans-serif;text-decoration:none;display:inline-block;transition:background .2s,border-color .2s;}
+.esh-bs:hover{background:rgba(255,255,255,.22);border-color:#fff;}
+@media(max-width:600px){
+  .esh{min-height:75vh;}
+  .esh-in{padding:60px 5% 150px;}
+  .esh-btns{flex-direction:column;align-items:center;}
+  .esh-bp,.esh-bs{width:100%;max-width:320px;text-align:center;padding:18px 20px;}
 }
-@media(max-width:480px){
-  .esh-btns{flex-direction:column;}
-  .esh-bp,.esh-bs{width:100%;}
-}
+/* 입체감: 눌리는 버튼 */
+.esh-badge{box-shadow:0 10px 20px -10px rgba(0,0,0,.7);}
+.esh-bp{border-width:0;padding:22px 44px;box-shadow:0 6px 0 #2a5270,0 20px 28px -12px rgba(0,0,0,.7);transition:background .2s,transform .12s,box-shadow .12s;}
+.esh-bp:hover{box-shadow:0 8px 0 #2a5270,0 24px 32px -12px rgba(0,0,0,.7);}
+.esh-bp:active{transform:translateY(5px);box-shadow:0 1px 0 #2a5270,0 8px 14px -8px rgba(0,0,0,.7);}
+.esh-bs{background:rgba(12,24,48,.45);box-shadow:0 6px 0 rgba(0,0,0,.32),0 20px 28px -12px rgba(0,0,0,.6);}
+@media(max-width:600px){.esh-bp,.esh-bs{padding:18px 20px;}}
 </style>
 <div class="esh">
-  <div class="esh-text">
+  <div class="esh-in">
+    <div class="esh-badge"><span class="esh-dot"></span>실시간 상담 가능</div>
     <h1>1:1 맞춤 관리<br><span class="line2">TEAM 에듀솔루션</span></h1>
     <p class="esh-sub">에듀솔루션은 학점은행제 전문 플래너 팀입니다.<br>학위 취득, 자격증, 편입, 대학원 진학 목표에 맞춰 수강 플랜을 1:1로 설계해 드리고, <strong>상담은 무료입니다</strong>.</p>
     <div class="esh-btns">
-      <a href="#es-form" class="esh-bp">1:1 무료 상담 신청</a>
+      <a href="#es-form" class="esh-bp">1:1 무료 상담 신청 →</a>
       <a href="/pages/reviews/" class="esh-bs">수강생 후기 보기</a>
     </div>
-    <p class="esh-live"><span class="esh-dot"></span>실시간 상담 가능</p>
   </div>
-  <div class="esh-photo" role="img" aria-label="노트북 화면을 함께 보며 상담하는 모습"></div>
-  <a class="esh-stack" href="/pages/credit-bank/">
-    <span class="esh-sheet">
-      <span class="esh-sheet-t">학위까지 필요한 학점</span>
-      <span class="esh-row"><span>전문학사 (2년제)</span><b>80학점</b></span>
-      <span class="esh-row"><span>학사</span><b>140학점</b></span>
-      <span class="esh-sheet-n">수업으로는 한 학기 24학점, 1년 42학점까지 들을 수 있어요. 자격증·전적대 학점이 있으면 기간이 줄어요.</span>
-    </span>
-  </a>
 </div>

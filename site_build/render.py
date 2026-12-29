@@ -190,14 +190,19 @@ def team_channel(channel: Mapping) -> str:
 # =============================================================== 메인: 실적 수치 띠, 푸터
 
 STATS_CSS = """<style>
-.est{position:relative;z-index:4;width:100%;background:#fff;padding:0 6%;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box;}
-.est-in{position:relative;top:-44px;margin:0 auto -20px;max-width:720px;background:#fff;border-radius:8px;box-shadow:var(--es-lift);padding:24px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;text-align:center;}
-.est-item+.est-item{border-left:1px solid #dde6f1;}
-.est-main{margin:0 0 2px;font-family:var(--es-display);font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:700;letter-spacing:-.02em;color:var(--es-ink);line-height:1.3;}
-.est-s{font-size:.55em;color:var(--es-blue);margin-left:3px;}
-.est-label{margin:0;font-size:15px;font-weight:700;color:#46566c;}
-.est-note{margin:2px 0 0;font-size:12px;color:#7d8da3;line-height:1.6;}
-@media(max-width:560px){.est-item+.est-item{border-left:0;border-top:1px solid #dde6f1;padding-top:1.2rem;}}
+.est{width:100%;background:#1a2d4a;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box;}
+.est-in{max-width:1100px;margin:0 auto;padding:36px 6% 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:center;}
+.est-item+.est-item{border-left:1px solid rgba(255,255,255,.1);}
+.est-main{margin:0 0 6px;font-size:clamp(2.4rem,4vw,3.4rem);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.2;}
+.est-s{font-size:.55em;color:#7ab8d8;margin-left:3px;}
+.est-label{margin:0 0 4px;font-size:16px;font-weight:700;color:rgba(255,255,255,.88);}
+.est-note{margin:0;font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;}
+@media(max-width:560px){.est-item+.est-item{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;}}
+/* 입체감: 첫 화면 아래쪽에 걸쳐 올라온 판 */
+.est{position:relative;z-index:4;display:flow-root;padding:0 6% 44px;}
+.est-in{position:relative;margin:-64px auto 0;max-width:780px;padding:30px 24px 26px;background:linear-gradient(180deg,#2a4570,#213759);border-radius:18px;border-top:1px solid rgba(255,255,255,.18);box-shadow:0 2px 4px rgba(0,0,0,.25),0 36px 44px -24px rgba(0,0,0,.75);}
+.est-note{color:rgba(255,255,255,.56);}
+@media(max-width:560px){.est{padding:0 5% 36px;}.est-in{margin-top:-48px;gap:1.5rem;}}
 </style>"""
 
 STATS_JS = """<script>

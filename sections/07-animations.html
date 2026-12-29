@@ -1,12 +1,14 @@
-<!-- 메인 페이지 움직임 v5 | 첫 화면 등장 한 번, 네비 그림자, 부드러운 앵커 이동, 폼 입력 강조.
+<!-- 메인 페이지 애니메이션 v4 | 히어로 등장, 네비 그림자, 부드러운 앵커 이동, 폼 입력 강조.
      "동작 줄이기" 설정이면 움직임 없이 바로 보인다. 실적 수치 띠의 숫자 카운트업은 그 조각 안에 따로 들어 있다. -->
 <style>
 @media (prefers-reduced-motion:no-preference){
-  /* 첫 화면: 글이 자리 잡고, 학점 기준 종이가 그 위에 놓인다 */
-  .esh-text{animation:heroUp .8s cubic-bezier(.16,1,.3,1) both;}
-  .esh-sheet{animation:sheetDrop .7s .35s cubic-bezier(.16,1,.3,1) both;}
-  @keyframes heroUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
-  @keyframes sheetDrop{from{opacity:0;transform:translateY(-26px) rotate(4deg);}to{opacity:1;transform:none;}}
+  /* 히어로 */
+  .esh h1 > *{display:inline-block;animation:heroUp 1.1s cubic-bezier(.16,1,.3,1) both;}
+  .esh h1 .line2{animation-delay:.18s;}
+  @keyframes heroUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:none;}}
+  .esh-sub{animation:fadeInSub 1s .38s cubic-bezier(.16,1,.3,1) both;}
+  .esh-btns{animation:fadeInSub .9s .58s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes fadeInSub{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 }
 
 /* 폼 입력 강조 */

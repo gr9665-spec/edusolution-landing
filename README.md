@@ -15,6 +15,7 @@
 | [sections/05-reviews.html](sections/05-reviews.html) | 수강생 후기 — 최신 후기 카드(최대 8개)가 천천히 흐르는 띠 + 후기 더보기 |
 | [sections/06-consult-form.html](sections/06-consult-form.html) | 무료 상담 신청 폼 (EmailJS 연동) |
 | [sections/07-animations.html](sections/07-animations.html) | 스크롤 등장 애니메이션 · 카운트업 · 네비 그림자 등 공통 스크립트 (페이지 최하단 배치) |
+| [sections/08-form-label-fix.html](sections/08-form-label-fix.html) | 상담 폼 라벨 가시성 보정 CSS (아무 위치에나 추가 가능) |
 | [sections/09-kakao-float-button.html](sections/09-kakao-float-button.html) | 우하단 카카오톡 플로팅 버튼 |
 | [sections/10-diagnostic-popup.html](sections/10-diagnostic-popup.html) | "30초 자가진단" 플로팅 뱃지 + 팝업 모달 |
 

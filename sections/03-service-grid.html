@@ -1,24 +1,24 @@
-<!-- 메인 서비스 소개 v4 | 로고의 펼친 책처럼, 여섯 항목을 두 쪽짜리 노트에 담는다 -->
+<!-- 메인 서비스 소개 v3 | 번호 열 구성(이모지·영문 라벨·기울임 제목 없음) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-.es3{width:100%;background:var(--es-desk);padding:96px 6% 112px;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;}
+.es3{width:100%;background:#f7f9fb;padding:96px 6%;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;}
 .es3-in{max-width:1080px;margin:0 auto;}
-.es3 h2{font-family:var(--es-display);font-size:clamp(2.6rem,3.3vw,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.42;color:var(--es-ink);margin:0;}
-.es3-sub{font-size:17px;color:#46566c;line-height:1.85;margin:16px 0 0;max-width:640px;}
-.es3-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:96px;margin-top:48px;padding:12px 48px;background:#fff;border-radius:8px;
-  box-shadow:0 3px 0 #cfd9e8,0 6px 0 #fff,0 9px 0 #bfcde0,0 12px 0 var(--es-blue),0 17px 0 var(--es-blue),0 48px 64px -20px rgba(20,41,74,.42);}
-.es3-grid::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:120px;margin-left:-60px;pointer-events:none;background:linear-gradient(90deg,rgba(20,41,74,0),rgba(20,41,74,.05) 30%,rgba(20,41,74,.17) 50%,rgba(20,41,74,.05) 70%,rgba(20,41,74,0));}
-.es3-item{padding:32px 0;border-top:1px solid #e1e8f2;}
-.es3-item:nth-child(3n+1){border-top:0;}
-.es3-title{font-size:clamp(19px,1.9vw,21px);font-weight:800;color:var(--es-ink);margin:0;letter-spacing:-.02em;line-height:1.4;}
-.es3-body{font-size:15.5px;color:#46566c;line-height:1.9;margin:10px 0 0;}
-.es3-tags{font-size:13.5px;font-weight:700;color:var(--es-blue);line-height:1.8;margin:12px 0 0;}
-@media(max-width:760px){
-  .es3{padding:64px 5% 80px;}
-  .es3-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;padding:4px 22px;}
-  .es3-grid::before{display:none;}
-  .es3-item,.es3-item:nth-child(3n+1){border-top:1px solid #e1e8f2;padding:26px 0;}
-  .es3-item:first-child{border-top:0;}
-}
+.es3 h2{font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#1a2d4a;margin:0;}
+.es3-sub{font-size:17px;color:#4a5a6a;line-height:1.85;margin:14px 0 0;max-width:640px;}
+.es3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.75rem 2.25rem;margin-top:48px;}
+.es3-item{border-top:3px solid #1a2d4a;padding-top:22px;}
+.es3-n{font-size:14px;font-weight:800;color:#4a7fa5;margin:0;}
+.es3-title{font-size:clamp(19px,1.9vw,22px);font-weight:800;color:#1a2d4a;margin:6px 0 0;letter-spacing:-.02em;line-height:1.4;}
+.es3-body{font-size:16px;color:#4a5a6a;line-height:1.9;margin:12px 0 0;}
+.es3-tags{font-size:14px;font-weight:600;color:#2f6b97;line-height:1.8;margin:14px 0 0;}
+@media(max-width:900px){.es3-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.es3{padding:64px 5%;}.es3-grid{grid-template-columns:1fr;gap:2rem;}}
+/* 입체감 */
+.es3{background:#eef3f9;}
+.es3-grid{gap:1.5rem;}
+.es3-item{background:#fff;border-top-width:4px;border-radius:6px 6px 16px 16px;padding:24px 24px 26px;box-shadow:0 1px 2px rgba(26,45,74,.1),0 26px 34px -24px rgba(26,45,74,.5);transition:transform .25s,box-shadow .25s;}
+@media(hover:hover){.es3-item:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(26,45,74,.1),0 36px 44px -24px rgba(26,45,74,.55);}}
+@media(max-width:560px){.es3-grid{gap:1.25rem;}}
 </style>
 <div class="es3">
   <div class="es3-in">
@@ -27,36 +27,42 @@
     <div class="es3-grid">
 
       <div class="es3-item">
+        <p class="es3-n">01</p>
         <h3 class="es3-title">성적 밀착 관리</h3>
         <p class="es3-body">출석률·과제 제출·중간·기말 시험 일정을 담당자가 직접 체크합니다. 놓치는 항목 없이 알림을 드려 학점을 최대한 확보합니다.</p>
         <p class="es3-tags">출석 체크 · 과제 알림 · 시험 일정</p>
       </div>
 
       <div class="es3-item">
+        <p class="es3-n">02</p>
         <h3 class="es3-title">기간 최적화 설계</h3>
         <p class="es3-body">목표 학위 또는 자격증까지의 최단 기간을 계산하여 수강 순서와 학기를 설계합니다. 불필요한 시간 낭비 없이 정확하게.</p>
         <p class="es3-tags">최단 기간 · 학기 구성</p>
       </div>
 
       <div class="es3-item">
+        <p class="es3-n">03</p>
         <h3 class="es3-title">행정 절차 전담</h3>
         <p class="es3-body">학습자 등록, 학점 인정 신청까지 복잡한 행정 절차를 담당자가 직접 처리합니다. 서류 때문에 막히는 일이 없도록.</p>
         <p class="es3-tags">학습자 등록 · 학점 인정</p>
       </div>
 
       <div class="es3-item">
+        <p class="es3-n">04</p>
         <h3 class="es3-title">맞춤 커리큘럼</h3>
         <p class="es3-body">기존 보유 학점·자격증·경력을 최대한 활용해 목표까지의 최적 경로를 설계합니다. 불필요한 과목은 단 하나도 없습니다.</p>
         <p class="es3-tags">기존 학점 활용 · 자격증 연계</p>
       </div>
 
       <div class="es3-item">
+        <p class="es3-n">05</p>
         <h3 class="es3-title">전담 담당자 소통</h3>
         <p class="es3-body">수강 중 어떤 질문도 담당자에게 직접 물어볼 수 있습니다. 빠른 응답으로 걱정을 즉시 해소해 드립니다.</p>
         <p class="es3-tags">카카오 직통 · 전화 상담</p>
       </div>
 
       <div class="es3-item">
+        <p class="es3-n">06</p>
         <h3 class="es3-title">학습 자료 제공</h3>
         <p class="es3-body">수강 기간 동안 필요한 강의 자료를 기간 내 전체 제공합니다. 따로 찾아다니는 시간 없이 학습에만 집중하실 수 있습니다.</p>
         <p class="es3-tags">기간 내 전체 · 정리 자료</p>

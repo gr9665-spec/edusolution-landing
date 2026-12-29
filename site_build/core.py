@@ -88,6 +88,7 @@ MAIN_FRAGMENTS = [
     "sections/13-org-schema.html",
     "sections/09-kakao-float-button.html",
     "sections/10-diagnostic-popup.html",
+    "sections/08-form-label-fix.html",
     "sections/07-animations.html",
 ]
 
