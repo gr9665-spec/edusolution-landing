@@ -261,6 +261,18 @@ def validate_youtube(channel: Mapping) -> None:
     _check_youtube(channel["url"], "youtube.json", "url")
 
 
+# ---------------------------------------------------------------- 첫 화면 영상 목록 (videos.json, tools/youtube_sync.py가 만든다)
+VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+
+
+def validate_videos(items: Sequence[Mapping]) -> None:
+    for n, item in enumerate(items):
+        where = "videos.json[%d]" % n
+        _require(item, ["id", "title", "channel"], where)
+        if not VIDEO_ID_RE.match(str(item["id"])):
+            raise DataError("%s: 'id'가 유튜브 영상 번호 형식이 아닙니다: %s" % (where, item["id"]))
+
+
 # ---------------------------------------------------------------- 실적 수치 (stats.json)
 
 def validate_stats(items: Sequence[Mapping]) -> None:

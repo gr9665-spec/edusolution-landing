@@ -96,6 +96,10 @@ python -m http.server 8777
 - 후기를 `reviews.json`에서 지우면 다음 빌드에서 그 상세 페이지도 함께 지워집니다. 지운 뒤 반드시 `python build.py`를 실행하세요.
 - 후기·수치를 바꾸면 화면이 바뀌므로 `python -m pytest -q`가 `test_golden`에서 실패합니다. 이것은 "기준본과 달라졌다"는 알림입니다. 로컬에서 화면을 확인한 뒤 `python tests/snapshot_golden.py`로 기준본을 갱신하고 함께 커밋하세요.
 
+## 첫 화면 유튜브 영상 띠
+
+같은 워크플로가 매시간 에듀솔루션 팀 채널의 최신 영상(쇼츠 제외, 최대 12편)을 `data/videos.json`에 받아 적습니다(`tools/youtube_sync.py`). 채널을 더하거나 빼려면 `data/video_channels.json`을 고치세요. `videos.json`은 자동 생성 파일이라 직접 고치지 않습니다.
+
 ## 노션 후기 자동 동기화
 
 노션 데이터베이스에 후기를 쓰고(제목·소제목·분류, **내용은 페이지 본문에 글쓰듯이**, 대표 이미지는 페이지 맨 위 **커버**) **공개**를 켜면 매시간 사이트에 자동 반영됩니다(`.github/workflows/notion-sync.yml`). 설계: `docs/superpowers/specs/2026-10-13-review-posts-design.md`
@@ -117,7 +121,7 @@ python -m http.server 8777
 1. 노션에서 내부 연동(통합)을 만들고, 후기 데이터베이스를 그 연동에 공유합니다(데이터베이스 우측 상단 `…` → 연결).
 2. GitHub 저장소 Settings → Secrets and variables → Actions 에서 `NOTION_TOKEN`(Secrets)과 `NOTION_DATABASE_ID`(Variables, 데이터베이스 주소의 32자리 ID)를 등록합니다.
 
-**바로 반영하고 싶을 때**: GitHub 저장소의 Actions 탭 → `노션 후기 동기화` → Run workflow.
+**바로 반영하고 싶을 때**: GitHub 저장소의 Actions 탭 → `노션 후기·유튜브 영상 동기화` → Run workflow.
 
 **반드시 지킬 것**
 - 이미지는 **개인정보(이름·연락처·프로필 사진)를 가린 뒤** 노션에 올리고, 확인이 끝난 다음에 **공개**를 켜세요. 한 번 올라간 이미지는 노션에서 지워도 공개 저장소의 기록에 남습니다.
