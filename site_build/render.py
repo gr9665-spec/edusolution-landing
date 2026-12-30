@@ -190,7 +190,8 @@ def team_channel(channel: Mapping) -> str:
 # =============================================================== 메인: 팀 유튜브 영상 띠
 
 VIDEO_CSS = """<style>
-.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:48px auto 0;}
+.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:34px auto 0;}
+.esv::before{content:'';display:block;width:min(720px,86%);height:1px;margin:0 auto 28px;background:rgba(255,255,255,.24);}
 .esv-head{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 18px;padding:0 5%;text-shadow:0 1px 3px rgba(0,0,0,.55);}
 .esv-head .pt-yt-ico{width:28px;height:28px;flex:none;}
 .esv-name{font-size:19px;font-weight:700;color:#fff;letter-spacing:-.01em;}
@@ -212,7 +213,7 @@ VIDEO_CSS = """<style>
   .esv-marq.is-flow .esv-set[data-clone]{display:none;}
   .esv-marq.is-flow .esv-card{scroll-snap-align:center;}
 }
-@media(max-width:540px){.esv{margin-top:40px;}.esv-name{font-size:17px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
+@media(max-width:540px){.esv{margin-top:28px;}.esv::before{margin-bottom:24px;}.esv-name{font-size:17px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
 </style>"""
 
 
