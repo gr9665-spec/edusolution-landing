@@ -19,6 +19,19 @@ def test_video_strip_links_to_youtube_and_escapes_titles():
     assert render.video_strip([]) == ""
 
 
+def test_video_strip_shows_no_titles_but_names_each_link():
+    html = render.video_strip([video(title="긴 영상 제목")])
+    assert 'alt="긴 영상 제목"' in html
+    assert ">긴 영상 제목<" not in html
+
+
+def test_video_strip_says_whose_youtube_it_is():
+    html = render.video_strip([video()], {"name": "팀", "url": "https://www.youtube.com/@EDUSOLUTIONN"})
+    assert "에듀솔루션 팀 유튜브" in html
+    assert 'href="https://www.youtube.com/@EDUSOLUTIONN"' in html
+    assert "에듀솔루션 팀 유튜브</span>" in render.video_strip([video()])
+
+
 def test_video_strip_flows_with_a_hidden_copy_only_when_there_are_enough():
     few = render.video_strip([video(n) for n in (1, 2)])
     many = render.video_strip([video(n) for n in (1, 2, 3, 4)])

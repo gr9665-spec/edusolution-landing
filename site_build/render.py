@@ -191,6 +191,10 @@ def team_channel(channel: Mapping) -> str:
 
 VIDEO_CSS = """<style>
 .esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:48px auto 0;}
+.esv-head{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 18px;padding:0 5%;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.esv-head .pt-yt-ico{width:28px;height:28px;flex:none;}
+.esv-name{font-size:19px;font-weight:700;color:#fff;letter-spacing:-.01em;}
+.esv-more{margin-left:8px;font-size:14px;color:#b7def0 !important;text-decoration:underline;text-underline-offset:4px;}
 .esv-marq{overflow:hidden;padding:6px 0 4px;}
 .esv-marq.is-flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
 .esv-track{display:flex;width:max-content;animation:esv-flow var(--dur,60s) linear infinite;will-change:transform;}
@@ -201,7 +205,6 @@ VIDEO_CSS = """<style>
 .esv-card:hover,.esv-card:focus-visible{transform:translateY(-5px);}
 .esv-img{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#10203a;box-shadow:0 2px 4px rgba(0,0,0,.3),0 18px 24px -14px rgba(0,0,0,.8);}
 .esv-img img{display:block;width:100%;height:100%;object-fit:cover;}
-.esv-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.65;color:#fff;word-break:keep-all;}
 .esv-marq.is-static .esv-set{flex-wrap:wrap;justify-content:center;width:100%;gap:28px 0;}
 @media (prefers-reduced-motion:reduce),(pointer:coarse){
   .esv-marq.is-flow{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none;}
@@ -209,19 +212,18 @@ VIDEO_CSS = """<style>
   .esv-marq.is-flow .esv-set[data-clone]{display:none;}
   .esv-marq.is-flow .esv-card{scroll-snap-align:center;}
 }
-@media(max-width:540px){.esv{margin-top:40px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
+@media(max-width:540px){.esv{margin-top:40px;}.esv-name{font-size:17px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
 </style>"""
 
 
 def _video_card(v: Mapping, clone: bool = False) -> str:
     vid = esc(v["id"])
     return ('        <a class="esv-card" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener noreferrer"%s>\n'
-            '          <span class="esv-img"><img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>\n'
-            '          <span class="esv-ttl">%s</span>\n'
-            '        </a>' % (vid, ' tabindex="-1"' if clone else "", vid, esc(v["title"])))
+            '          <span class="esv-img"><img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="%s" width="320" height="180" loading="lazy" decoding="async"></span>\n'
+            '        </a>' % (vid, ' tabindex="-1"' if clone else "", vid, "" if clone else esc(v["title"])))
 
 
-def video_strip(videos: Sequence[Mapping]) -> str:
+def video_strip(videos: Sequence[Mapping], channel: Mapping | None = None) -> str:
     """첫 화면 아래에 흐르는 팀 유튜브 영상. 4개 이상이면 한 번 더 복제해 끊김 없이 돈다."""
     if not videos:
         return ""
@@ -234,7 +236,13 @@ def video_strip(videos: Sequence[Mapping]) -> str:
         body = ('    <div class="esv-marq is-flow" style="--dur:%gs">\n      <div class="esv-track">\n%s\n'
                 '      <div class="esv-set" data-clone aria-hidden="true">\n%s\n      </div>\n      </div>\n    </div>'
                 % (SECONDS_PER_CARD * len(videos), first, clones))
-    return VIDEO_CSS + '\n<div class="esv" aria-label="에듀솔루션 팀 유튜브 영상">\n%s\n</div>' % body
+    more = ""
+    if channel and channel.get("url"):
+        more = ('\n      <a class="esv-more" href="%s" target="_blank" rel="noopener noreferrer">채널 바로가기</a>'
+                % esc(channel["url"]))
+    head = ('    <div class="esv-head">\n      %s\n      <span class="esv-name">에듀솔루션 팀 유튜브</span>%s\n    </div>'
+            % (YT_ICON_SMALL, more))
+    return VIDEO_CSS + '\n<div class="esv">\n%s\n%s\n</div>' % (head, body)
 
 
 # =============================================================== 메인: 실적 수치 띠, 푸터
