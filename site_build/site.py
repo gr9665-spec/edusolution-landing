@@ -26,6 +26,8 @@ def load_site(root: Path, data_root: Path = None):
     data.validate_business(business)
     channel = data.load(data_root, "youtube.json", {})
     data.validate_youtube(channel)
+    videos = data.load(data_root, "videos.json", [])
+    data.validate_videos(videos)
     analytics = data.load(data_root, "analytics.json", {})
     data.validate_analytics(analytics)
 
@@ -38,6 +40,7 @@ def load_site(root: Path, data_root: Path = None):
         "team_extras": render.team_extras(team, channel),
         "team_channel": render.team_channel(channel),
         "stats_strip": render.stats_strip(stats),
+        "video_strip": render.video_strip(videos),
         "site_footer": render.site_footer(business),
         "org_jsonld": render.org_jsonld(business, channel),
         "analytics_head": analytics_head(analytics),

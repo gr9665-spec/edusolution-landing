@@ -78,7 +78,6 @@ MAIN_DESC = (
 MAIN_FRAGMENTS = [
     "sections/00-nav.html",
     "sections/01-hero-image.html",
-    "sections/11-stats-strip.html",
     "sections/02-hero-navy-features.html",
     "sections/03-service-grid.html",
     "sections/04-caution-compare.html",

@@ -1,4 +1,4 @@
-name: 노션 후기 동기화
+name: 노션 후기·유튜브 영상 동기화
 
 on:
   schedule:
@@ -36,6 +36,10 @@ jobs:
           NOTION_DATABASE_ID: ${{ vars.NOTION_DATABASE_ID }}
         run: python tools/notion_sync.py
 
+      - name: 유튜브 최신 영상 가져오기
+        run: python tools/youtube_sync.py
+        continue-on-error: true   # 유튜브가 잠깐 안 돼도 후기 동기화는 계속한다
+
       - name: 사이트 빌드 (데이터 검증 포함)
         run: python build.py
 
@@ -51,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Sync reviews from Notion"
+          git commit -m "Sync reviews and videos"
           # 그 사이 master가 앞서 갔어도(수동 푸시 등) 이번에 새로 만든 생성 파일이 이기도록 합친다
           git pull --rebase -X theirs origin master
           git push origin HEAD:master
