@@ -119,17 +119,17 @@ if(window.wcs){ wcs_do(); }
 <!-- 섹션1 이미지 히어로 | 글 → 버튼 → 실적 수치 한 줄 → 팀 유튜브 영상 띠 -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
-.esh{width:100%;min-height:calc(100vh - 80px);box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:22px 0 26px;font-family:'Noto Sans KR',sans-serif;background:#1a2d4a;}
+.esh{width:100%;min-height:calc(100vh - 80px);box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:40px 0 48px;font-family:'Noto Sans KR',sans-serif;background:#1a2d4a;}
 .esh::before{content:'';position:absolute;inset:-14px;background:url('/assets/hero-main.jpg') center 30%/cover no-repeat;filter:blur(1.5px) saturate(.85);z-index:1;}
 .esh::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(7,15,33,.66),rgba(7,15,33,0) 100%),linear-gradient(180deg,rgba(12,24,48,.4) 0%,rgba(16,30,56,.46) 62%,#1a2d4a 100%);z-index:2;}
 .esh-in{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:0 6%;width:100%;box-sizing:border-box;text-align:center;}
 .esh h1{font-size:clamp(3.6rem,8vw,6.2rem);font-weight:900;line-height:1.18;letter-spacing:-.03em;color:#fff;margin:0 0 1.4rem;text-shadow:0 2px 28px rgba(0,0,0,.5);}
 .esh h1 .line2{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;color:#b7def0;display:block;font-size:105%;}
-.esh-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;padding:9px 18px;border-radius:100px;font-size:14px;font-weight:700;letter-spacing:.01em;margin:0 0 1.1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.esh-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;padding:9px 18px;border-radius:100px;font-size:14px;font-weight:700;letter-spacing:.01em;margin:0 0 1.5rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
 .esh-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);}
 @media (prefers-reduced-motion:no-preference){.esh-dot{animation:eshLive 2s infinite;}}
 @keyframes eshLive{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55);}70%{box-shadow:0 0 0 9px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
-.esh-sub{word-break:keep-all;font-size:clamp(17px,2.8vw,22px);line-height:1.9;color:#fff;margin:0 0 1.9rem;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.5);}
+.esh-sub{word-break:keep-all;font-size:clamp(17px,2.8vw,22px);line-height:1.9;color:#fff;margin:0 0 2.4rem;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.5);}
 .esh-sub strong{white-space:nowrap;color:#b7def0;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
 .esh-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
 .esh-bp{background:#4a7fa5;color:#ffffff !important;padding:20px 42px;border-radius:10px;font-size:clamp(15px,2vw,18px);font-weight:700;border:2px solid #4a7fa5;cursor:pointer;font-family:'Noto Sans KR',sans-serif;text-decoration:none;display:inline-block;transition:background .2s,transform .15s;}
@@ -160,7 +160,7 @@ if(window.wcs){ wcs_do(); }
       <a href="/pages/reviews/" class="esh-bs">수강생 후기 보기</a>
     </div>
     <style>
-.est{margin:24px 0 0;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.est{margin:40px 0 0;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.55);}
 .est-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 26px;}
 .est-item{display:flex;align-items:baseline;gap:9px;}
 .est-item+.est-item{padding-left:26px;border-left:1px solid rgba(255,255,255,.3);}
@@ -168,7 +168,7 @@ if(window.wcs){ wcs_do(); }
 .est-main{margin:0;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums;}
 .est-s{font-size:.6em;color:#b7def0;margin-left:2px;}
 .est-note{margin:0;font-size:12px;color:rgba(255,255,255,.62);}
-@media(max-width:560px){.est{margin-top:28px;}.est-in{gap:6px 16px;}.est-item{gap:6px;}.est-item+.est-item{padding-left:16px;}.est-label{font-size:14px;}.est-main{font-size:23px;}.est-in>.est-note{flex-basis:100%;}}
+@media(max-width:560px){.est{margin-top:36px;}.est-in{gap:6px 16px;}.est-item{gap:6px;}.est-item+.est-item{padding-left:16px;}.est-label{font-size:14px;}.est-main{font-size:23px;}.est-in>.est-note{flex-basis:100%;}}
 </style>
 <div class="est">
   <div class="est-in">
@@ -202,173 +202,112 @@ if(window.wcs){ wcs_do(); }
 </script>
   </div>
   <style>
-.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:20px auto 0;}
+.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:48px auto 0;}
 .esv-marq{overflow:hidden;padding:6px 0 4px;}
 .esv-marq.is-flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
 .esv-track{display:flex;width:max-content;animation:esv-flow var(--dur,60s) linear infinite;will-change:transform;}
 .esv-set{display:flex;flex-shrink:0;}
 @keyframes esv-flow{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 .esv-marq:hover .esv-track,.esv-marq:focus-within .esv-track{animation-play-state:paused;}
-.esv-card{display:block;flex:0 0 250px;width:250px;margin-right:18px;text-decoration:none;text-align:left;transition:transform .25s;}
+.esv-card{display:block;flex:0 0 260px;width:260px;margin-right:32px;text-decoration:none;text-align:left;transition:transform .25s;}
 .esv-card:hover,.esv-card:focus-visible{transform:translateY(-5px);}
 .esv-img{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#10203a;box-shadow:0 2px 4px rgba(0,0,0,.3),0 18px 24px -14px rgba(0,0,0,.8);}
 .esv-img img{display:block;width:100%;height:100%;object-fit:cover;}
-.esv-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 4px;font-size:14px;font-weight:700;line-height:1.5;color:#fff;word-break:keep-all;}
-.esv-ch{display:block;font-size:12.5px;color:#a9c6dd;}
-.esv-marq.is-static .esv-set{flex-wrap:wrap;justify-content:center;width:100%;gap:18px 0;}
+.esv-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.65;color:#fff;word-break:keep-all;}
+.esv-marq.is-static .esv-set{flex-wrap:wrap;justify-content:center;width:100%;gap:28px 0;}
 @media (prefers-reduced-motion:reduce),(pointer:coarse){
   .esv-marq.is-flow{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none;}
   .esv-marq.is-flow .esv-track{animation:none;padding:0 5%;}
   .esv-marq.is-flow .esv-set[data-clone]{display:none;}
   .esv-marq.is-flow .esv-card{scroll-snap-align:center;}
 }
-@media(max-width:540px){.esv{margin-top:28px;}.esv-card{flex-basis:220px;width:220px;margin-right:14px;}}
+@media(max-width:540px){.esv{margin-top:40px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
 </style>
 <div class="esv" aria-label="에듀솔루션 팀 유튜브 영상">
-    <div class="esv-marq is-flow" style="--dur:105s">
+    <div class="esv-marq is-flow" style="--dur:75s">
       <div class="esv-track">
       <div class="esv-set">
         <a class="esv-card" href="https://www.youtube.com/watch?v=MvOdnei-slY" target="_blank" rel="noopener noreferrer">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/MvOdnei-slY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">아파트 관리사무소 재취업 필수! 시설관리 4대 자격증 총정리 (비전공·무경력 가이드)</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=127fKdryKIQ" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/127fKdryKIQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">전문상담교사 2급 되는 법, 비전공자도 가능합니다 | 교육대학원 상담심리 양성과정</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=G5fznJtHHFQ" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/G5fznJtHHFQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">간호학과 편입 학점은행제로 가능할까? 2027 모집요강 4개 대학 비교</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=ioPLaeMjgEs" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/ioPLaeMjgEs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">비전공자 체육교사 되는법 | 학점은행제 체육학사 8개월 완성</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=k7xib4bJsWo" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/k7xib4bJsWo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 국립대 순위 TOP10 공개! 서울대부터 부산대·경북대까지 전국 대학 비교</span>
-          <span class="esv-ch">학점멘토 시현쌤</span>
         </a>
         <a class="esv-card" href="https://www.youtube.com/watch?v=w0adB7zIN-4" target="_blank" rel="noopener noreferrer">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/w0adB7zIN-4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">건설안전기사 응시자격, 현장 경력 4년 증명 못 해도 됩니다</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=TC8je8qrQXE" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/TC8je8qrQXE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">고졸도 대학교 3학년 편입 됩니다 | 학점은행제로 최단 8개월 준비법</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=mGWB5oqJz0E" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/mGWB5oqJz0E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">학점은행제 자격증 학점인정, 내 자격증은 몇 학점일까?</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=tAwT-24CWhQ" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/tAwT-24CWhQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">방통대 식품영양학과 편입, 고졸·비전공자 학점은행제 63학점 | 영양사 되는 법</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=3nhG4PQA7Xs" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/3nhG4PQA7Xs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 무시험 편입 가능한 대학 TOP7 공개! 필기시험 없이 합격하는 전형 총정리</span>
-          <span class="esv-ch">학점멘토 시현쌤</span>
         </a>
         <a class="esv-card" href="https://www.youtube.com/watch?v=WDXsGkFSMkw" target="_blank" rel="noopener noreferrer">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/WDXsGkFSMkw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">2027 취업 잘되는 국가자격증 TOP4 공개! 지금 준비해야 할 자격증은?</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=sqWtH827Bl0" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/sqWtH827Bl0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 편입 시험 방식 바뀝니다 | 동덕여대·중앙대·충남대 변경사항 정리</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=o1jxF89iHrw" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/o1jxF89iHrw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">종합미용면허증 학점은행제로 한 번에! | 온라인 미용학위 고졸·비전공자 준비방</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=fgtZ9XOKcSA" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/fgtZ9XOKcSA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">전기산업기사 응시자격, 고졸은 41학점·전문대 졸업은 등록만 하면 됩니다</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=5-zxbXXxwiA" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/5-zxbXXxwiA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">위험물산업기사 응시자격, 고졸은 41학점이면 됩니다 (전문대 졸업은 등록만)</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=_3GiaDebuH0" target="_blank" rel="noopener noreferrer">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/_3GiaDebuH0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">안전관리자 준비한다면 필수 시청! 산업안전기사 응시자격부터 최단기 루트 총정리</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=y036ZAMvoMI" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/y036ZAMvoMI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">기사·산업기사 응시자격 가장 빠르게 만드는 법! 1년 늦기 전에 꼭 확인하세요</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=lz7tHH1z_Lo" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/lz7tHH1z_Lo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">[학점은행제 편입] 수능 망쳤다고 포기하지 마세요 | 수능·내신 없이 대학가는 방법</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=xGKLyFzuGac" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/xGKLyFzuGac/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">소방설비기사(기계) 응시자격, 소방학과 아니어도 볼 수 있을까?</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=Mdbr82G5Tso" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/Mdbr82G5Tso/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">토목기사 응시자격, 토목과 안 나왔는데 시험 볼 수 있나요? (비전공자·고졸 106학점)</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=Ppp3Ww_RqhU" target="_blank" rel="noopener noreferrer">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/Ppp3Ww_RqhU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">공인회계사(CPA) 응시자격 총정리 | 비전공자·고졸 4개월 만에 24학점 채우는 법</span>
         </a>
       </div>
       <div class="esv-set" data-clone aria-hidden="true">
         <a class="esv-card" href="https://www.youtube.com/watch?v=MvOdnei-slY" target="_blank" rel="noopener noreferrer" tabindex="-1">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/MvOdnei-slY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">아파트 관리사무소 재취업 필수! 시설관리 4대 자격증 총정리 (비전공·무경력 가이드)</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=127fKdryKIQ" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/127fKdryKIQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">전문상담교사 2급 되는 법, 비전공자도 가능합니다 | 교육대학원 상담심리 양성과정</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=G5fznJtHHFQ" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/G5fznJtHHFQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">간호학과 편입 학점은행제로 가능할까? 2027 모집요강 4개 대학 비교</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=ioPLaeMjgEs" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/ioPLaeMjgEs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">비전공자 체육교사 되는법 | 학점은행제 체육학사 8개월 완성</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=k7xib4bJsWo" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/k7xib4bJsWo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 국립대 순위 TOP10 공개! 서울대부터 부산대·경북대까지 전국 대학 비교</span>
-          <span class="esv-ch">학점멘토 시현쌤</span>
         </a>
         <a class="esv-card" href="https://www.youtube.com/watch?v=w0adB7zIN-4" target="_blank" rel="noopener noreferrer" tabindex="-1">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/w0adB7zIN-4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">건설안전기사 응시자격, 현장 경력 4년 증명 못 해도 됩니다</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=TC8je8qrQXE" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/TC8je8qrQXE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">고졸도 대학교 3학년 편입 됩니다 | 학점은행제로 최단 8개월 준비법</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=mGWB5oqJz0E" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/mGWB5oqJz0E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">학점은행제 자격증 학점인정, 내 자격증은 몇 학점일까?</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=tAwT-24CWhQ" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/tAwT-24CWhQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">방통대 식품영양학과 편입, 고졸·비전공자 학점은행제 63학점 | 영양사 되는 법</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
-        </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=3nhG4PQA7Xs" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/3nhG4PQA7Xs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 무시험 편입 가능한 대학 TOP7 공개! 필기시험 없이 합격하는 전형 총정리</span>
-          <span class="esv-ch">학점멘토 시현쌤</span>
         </a>
         <a class="esv-card" href="https://www.youtube.com/watch?v=WDXsGkFSMkw" target="_blank" rel="noopener noreferrer" tabindex="-1">
           <span class="esv-img"><img src="https://i.ytimg.com/vi/WDXsGkFSMkw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
           <span class="esv-ttl">2027 취업 잘되는 국가자격증 TOP4 공개! 지금 준비해야 할 자격증은?</span>
-          <span class="esv-ch">에듀솔루션 팀</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=sqWtH827Bl0" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/sqWtH827Bl0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">2027 편입 시험 방식 바뀝니다 | 동덕여대·중앙대·충남대 변경사항 정리</span>
-          <span class="esv-ch">학점은행제 희경쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=o1jxF89iHrw" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/o1jxF89iHrw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">종합미용면허증 학점은행제로 한 번에! | 온라인 미용학위 고졸·비전공자 준비방</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=fgtZ9XOKcSA" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/fgtZ9XOKcSA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">전기산업기사 응시자격, 고졸은 41학점·전문대 졸업은 등록만 하면 됩니다</span>
-          <span class="esv-ch">학점은행제 정민쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=5-zxbXXxwiA" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/5-zxbXXxwiA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">위험물산업기사 응시자격, 고졸은 41학점이면 됩니다 (전문대 졸업은 등록만)</span>
         </a>
-        <a class="esv-card" href="https://www.youtube.com/watch?v=_3GiaDebuH0" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <span class="esv-img"><img src="https://i.ytimg.com/vi/_3GiaDebuH0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
-          <span class="esv-ttl">안전관리자 준비한다면 필수 시청! 산업안전기사 응시자격부터 최단기 루트 총정리</span>
-          <span class="esv-ch">학점은행제 서아쌤</span>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=y036ZAMvoMI" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/y036ZAMvoMI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">기사·산업기사 응시자격 가장 빠르게 만드는 법! 1년 늦기 전에 꼭 확인하세요</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=lz7tHH1z_Lo" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/lz7tHH1z_Lo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">[학점은행제 편입] 수능 망쳤다고 포기하지 마세요 | 수능·내신 없이 대학가는 방법</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=xGKLyFzuGac" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/xGKLyFzuGac/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">소방설비기사(기계) 응시자격, 소방학과 아니어도 볼 수 있을까?</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=Mdbr82G5Tso" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/Mdbr82G5Tso/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">토목기사 응시자격, 토목과 안 나왔는데 시험 볼 수 있나요? (비전공자·고졸 106학점)</span>
+        </a>
+        <a class="esv-card" href="https://www.youtube.com/watch?v=Ppp3Ww_RqhU" target="_blank" rel="noopener noreferrer" tabindex="-1">
+          <span class="esv-img"><img src="https://i.ytimg.com/vi/Ppp3Ww_RqhU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
+          <span class="esv-ttl">공인회계사(CPA) 응시자격 총정리 | 비전공자·고졸 4개월 만에 24학점 채우는 법</span>
         </a>
       </div>
       </div>

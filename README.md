@@ -98,7 +98,7 @@ python -m http.server 8777
 
 ## 첫 화면 유튜브 영상 띠
 
-같은 워크플로가 매시간 팀 채널들의 최신 영상(쇼츠 제외, 채널마다 3편)을 `data/videos.json`에 받아 적습니다(`tools/youtube_sync.py`). 채널을 더하거나 빼려면 `data/video_channels.json`을 고치세요. `videos.json`은 자동 생성 파일이라 직접 고치지 않습니다.
+같은 워크플로가 매시간 에듀솔루션 팀 채널의 최신 영상(쇼츠 제외, 최대 12편)을 `data/videos.json`에 받아 적습니다(`tools/youtube_sync.py`). 채널을 더하거나 빼려면 `data/video_channels.json`을 고치세요. `videos.json`은 자동 생성 파일이라 직접 고치지 않습니다.
 
 ## 노션 후기 자동 동기화
 

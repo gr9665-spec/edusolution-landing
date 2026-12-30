@@ -190,27 +190,26 @@ def team_channel(channel: Mapping) -> str:
 # =============================================================== 메인: 팀 유튜브 영상 띠
 
 VIDEO_CSS = """<style>
-.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:20px auto 0;}
+.esv{position:relative;z-index:3;width:100%;max-width:1280px;margin:48px auto 0;}
 .esv-marq{overflow:hidden;padding:6px 0 4px;}
 .esv-marq.is-flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
 .esv-track{display:flex;width:max-content;animation:esv-flow var(--dur,60s) linear infinite;will-change:transform;}
 .esv-set{display:flex;flex-shrink:0;}
 @keyframes esv-flow{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 .esv-marq:hover .esv-track,.esv-marq:focus-within .esv-track{animation-play-state:paused;}
-.esv-card{display:block;flex:0 0 250px;width:250px;margin-right:18px;text-decoration:none;text-align:left;transition:transform .25s;}
+.esv-card{display:block;flex:0 0 260px;width:260px;margin-right:32px;text-decoration:none;text-align:left;transition:transform .25s;}
 .esv-card:hover,.esv-card:focus-visible{transform:translateY(-5px);}
 .esv-img{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#10203a;box-shadow:0 2px 4px rgba(0,0,0,.3),0 18px 24px -14px rgba(0,0,0,.8);}
 .esv-img img{display:block;width:100%;height:100%;object-fit:cover;}
-.esv-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 4px;font-size:14px;font-weight:700;line-height:1.5;color:#fff;word-break:keep-all;}
-.esv-ch{display:block;font-size:12.5px;color:#a9c6dd;}
-.esv-marq.is-static .esv-set{flex-wrap:wrap;justify-content:center;width:100%;gap:18px 0;}
+.esv-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.65;color:#fff;word-break:keep-all;}
+.esv-marq.is-static .esv-set{flex-wrap:wrap;justify-content:center;width:100%;gap:28px 0;}
 @media (prefers-reduced-motion:reduce),(pointer:coarse){
   .esv-marq.is-flow{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none;}
   .esv-marq.is-flow .esv-track{animation:none;padding:0 5%;}
   .esv-marq.is-flow .esv-set[data-clone]{display:none;}
   .esv-marq.is-flow .esv-card{scroll-snap-align:center;}
 }
-@media(max-width:540px){.esv{margin-top:28px;}.esv-card{flex-basis:220px;width:220px;margin-right:14px;}}
+@media(max-width:540px){.esv{margin-top:40px;}.esv-card{flex-basis:230px;width:230px;margin-right:22px;}}
 </style>"""
 
 
@@ -219,8 +218,7 @@ def _video_card(v: Mapping, clone: bool = False) -> str:
     return ('        <a class="esv-card" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener noreferrer"%s>\n'
             '          <span class="esv-img"><img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>\n'
             '          <span class="esv-ttl">%s</span>\n'
-            '          <span class="esv-ch">%s</span>\n'
-            '        </a>' % (vid, ' tabindex="-1"' if clone else "", vid, esc(v["title"]), esc(v["channel"])))
+            '        </a>' % (vid, ' tabindex="-1"' if clone else "", vid, esc(v["title"])))
 
 
 def video_strip(videos: Sequence[Mapping]) -> str:
@@ -242,7 +240,7 @@ def video_strip(videos: Sequence[Mapping]) -> str:
 # =============================================================== 메인: 실적 수치 띠, 푸터
 
 STATS_CSS = """<style>
-.est{margin:24px 0 0;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.est{margin:40px 0 0;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;text-shadow:0 1px 3px rgba(0,0,0,.55);}
 .est-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 26px;}
 .est-item{display:flex;align-items:baseline;gap:9px;}
 .est-item+.est-item{padding-left:26px;border-left:1px solid rgba(255,255,255,.3);}
@@ -250,7 +248,7 @@ STATS_CSS = """<style>
 .est-main{margin:0;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums;}
 .est-s{font-size:.6em;color:#b7def0;margin-left:2px;}
 .est-note{margin:0;font-size:12px;color:rgba(255,255,255,.62);}
-@media(max-width:560px){.est{margin-top:28px;}.est-in{gap:6px 16px;}.est-item{gap:6px;}.est-item+.est-item{padding-left:16px;}.est-label{font-size:14px;}.est-main{font-size:23px;}.est-in>.est-note{flex-basis:100%;}}
+@media(max-width:560px){.est{margin-top:36px;}.est-in{gap:6px 16px;}.est-item{gap:6px;}.est-item+.est-item{padding-left:16px;}.est-label{font-size:14px;}.est-main{font-size:23px;}.est-in>.est-note{flex-basis:100%;}}
 </style>"""
 
 STATS_JS = """<script>

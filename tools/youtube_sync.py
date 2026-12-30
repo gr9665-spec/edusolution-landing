@@ -1,4 +1,4 @@
-"""팀 유튜브 채널들의 최신 영상을 data/videos.json 에 적는다. 첫 화면의 흐르는 영상 띠가 이 파일을 쓴다.
+"""에듀솔루션 팀 유튜브 채널의 최신 영상을 data/videos.json 에 적는다. 첫 화면의 흐르는 영상 띠가 이 파일을 쓴다.
 
 사용법(저장소 루트):  python tools/youtube_sync.py
 유튜브가 채널마다 공개하는 RSS 목록을 읽는다(로그인·API 키 없음). 채널 목록은 data/video_channels.json.
@@ -16,7 +16,7 @@ from typing import Callable, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=%s"
-PER_CHANNEL = 3
+PER_CHANNEL = 12
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
